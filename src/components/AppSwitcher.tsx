@@ -25,24 +25,24 @@ export function AppSwitcher({ onOpenPlay, onOpenCasino, onOpenSlots }: AppSwitch
           href="https://framecut.compil.me/"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex h-full flex-col rounded-xl border border-[#243044] bg-[#121721] p-6 text-left transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-amber-500/50 hover:bg-[#151c29] focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="group flex h-full flex-col rounded-lg border border-[#2f4553] bg-[#0f212e] p-6 text-left transition-colors hover:border-[#00e701]/60 hover:bg-[#142a3a]"
         >
           <div className="flex items-start justify-between gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/12 text-amber-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#213743] text-[#00e701]">
               <Scissors className="h-5 w-5" />
             </div>
-            <ArrowUpRight className="h-5 w-5 text-[#7d8aa1] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-400" />
+            <ArrowUpRight className="h-5 w-5 text-[#879cb0] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#00e701]" />
           </div>
 
-          <div className="mt-5 font-mono text-xs text-[#7d8aa1]">framecut.compil.me</div>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-[#f5f7fb]">FrameCut</h2>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-[#929fb5]">
+          <div className="mt-5 font-mono text-xs text-[#879cb0]">framecut.compil.me</div>
+          <h2 className="mt-1 font-display text-2xl font-bold text-white">FrameCut</h2>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-[#b1bad3]">
             Convert full-length YouTube videos into vertical Shorts clips.
           </p>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#1d2636] pt-4 text-xs">
-            <span className="text-[#8e9ab0]">Video utility</span>
-            <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
+          <div className="mt-6 flex items-center justify-between border-t border-[#213743] pt-4 text-xs">
+            <span className="text-[#879cb0]">Video utility</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#00e701]">
               Open FrameCut
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
@@ -50,24 +50,24 @@ export function AppSwitcher({ onOpenPlay, onOpenCasino, onOpenSlots }: AppSwitch
         </a>
 
         {/* Compil Play Current App */}
-        <div className="flex h-full flex-col rounded-xl border border-emerald-500/30 bg-[#121721] p-6">
+        <div className="flex h-full flex-col rounded-lg border border-[#2f4553] bg-[#0f212e] p-6">
           <div className="flex items-start justify-between gap-4">
             <BrandMark className="h-11 w-11" />
-            <span className="text-xs font-medium text-emerald-400">Current app</span>
+            <span className="text-xs font-semibold text-[#00e701]">Current app</span>
           </div>
 
-          <div className="mt-5 font-mono text-xs text-[#7d8aa1]">compil.me</div>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-[#f5f7fb]">Compil Play</h2>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-[#929fb5]">
-            17 browser games featuring Minesweeper, arcade classics, 4 fair virtual slots, and a
-            free-play casino starting at $10,000 in virtual credits.
+          <div className="mt-5 font-mono text-xs text-[#879cb0]">compil.me</div>
+          <h2 className="mt-1 font-display text-2xl font-bold text-white">Compil Play</h2>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-[#b1bad3]">
+            18 browser games featuring Alley Loot, Ashfall, 5 fair virtual slots, Minesweeper,
+            arcade classics, and a free-play casino starting at $10,000.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#1d2636] pt-4 text-xs">
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#213743] pt-4 text-xs">
             <button
               type="button"
               onClick={onOpenPlay}
-              className="inline-flex items-center gap-1 font-semibold text-[#f3f6fb] hover:text-amber-400"
+              className="inline-flex items-center gap-1 font-semibold text-white hover:text-[#00e701]"
             >
               <span>All Games</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -75,17 +75,17 @@ export function AppSwitcher({ onOpenPlay, onOpenCasino, onOpenSlots }: AppSwitch
             <button
               type="button"
               onClick={onOpenSlots}
-              className="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300"
+              className="inline-flex items-center gap-1 font-semibold text-[#00e701] hover:text-[#1fff20]"
             >
-              <span>Fair Slots</span>
+              <span>Slots</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
               onClick={onOpenCasino}
-              className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-1 font-semibold text-[#66b0ff] hover:text-white"
             >
-              <span>Virtual Casino</span>
+              <span>Casino</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

@@ -24,6 +24,7 @@ import {
 } from './lib/storage';
 import { playSound, setSoundMuted } from './lib/sound';
 import { Header } from './components/Header';
+import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
 import { GameHub } from './components/GameHub';
 import { Minesweeper } from './components/games/Minesweeper';
@@ -37,6 +38,7 @@ import { SimonGame } from './components/games/SimonGame';
 import { BlackjackGame } from './components/casino/BlackjackGame';
 import { RouletteGame } from './components/casino/RouletteGame';
 import { CrashGame } from './components/casino/CrashGame';
+import { AlleyLootGame } from './components/casino/AlleyLootGame';
 import { AshfallSlotGame } from './components/casino/AshfallSlotGame';
 import { SlotsGame } from './components/casino/SlotsGame';
 import { DiamondSlotsGame } from './components/casino/DiamondSlotsGame';
@@ -59,6 +61,7 @@ const VALID_VIEWS: ViewId[] = [
   'blackjack',
   'roulette',
   'crash',
+  'alleyloot',
   'ashfall',
   'slots',
   'slots5',
@@ -79,7 +82,8 @@ function readInitialRoute(): { view: ViewId; filter: HubFilter } {
 }
 
 const QUICK_PICKS: { id: GameId; title: string; subtitle: string; category: 'arcade' | 'casino' }[] = [
-  { id: 'ashfall', title: 'Ashfall', subtitle: '5×4 western · VS Wilds · 3 Buys', category: 'casino' },
+  { id: 'alleyloot', title: 'Alley Loot', subtitle: '6×5 cluster · Golden Squares', category: 'casino' },
+  { id: 'ashfall', title: 'Ashfall', subtitle: '5×4 western · VS Wilds', category: 'casino' },
   { id: 'slots', title: 'Classic Slots', subtitle: 'Fair 20-stop strip · 97.12% RTP', category: 'casino' },
   { id: 'slots5', title: 'Diamond 5×3', subtitle: '5 lines + Wild · 98.06% RTP', category: 'casino' },
   { id: 'fruitcascade', title: 'Cluster Cascade', subtitle: '5×5 tumbling · ~99.2% RTP', category: 'casino' },
@@ -102,6 +106,8 @@ export default function App() {
   const [route, setRoute] = useState<{ view: ViewId; filter: HubFilter }>(() => readInitialRoute());
   const [records, setRecords] = useState<GameRecords>(() => loadRecords());
   const [prefs, setPrefs] = useState<GamePreferences>(() => loadPreferences());
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setSoundMuted(prefs.muted);
@@ -345,15 +351,27 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090b0f] text-[#e6ebf4]">
-      <Header
+    <div className="flex min-h-screen bg-[#1a2c38] text-[#f2f5f9]">
+      <Sidebar
         activeView={activeView}
         hubFilter={hubFilter}
-        balance={records.bankroll.balance}
+        collapsed={sidebarCollapsed}
+        mobileOpen={mobileMenuOpen}
+        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+        onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectView={selectView}
       />
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-8 sm:px-6 sm:pt-10">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header
+          activeView={activeView}
+          hubFilter={hubFilter}
+          balance={records.bankroll.balance}
+          onSelectView={selectView}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
+
+        <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 pt-6 sm:px-6 sm:pt-7">
         {activeView === 'hub' && (
           <GameHub
             filter={hubFilter}
@@ -485,6 +503,16 @@ export default function App() {
           />
         )}
 
+        {activeView === 'alleyloot' && (
+          <AlleyLootGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
         {activeView === 'ashfall' && (
           <AshfallSlotGame
             balance={records.bankroll.balance}
@@ -547,15 +575,15 @@ export default function App() {
 
         {/* Quick Switcher Strip below any active game */}
         {activeView !== 'hub' && activeView !== 'apps' && (
-          <section className="mt-12 border-t border-[#182130] pt-8">
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <h2 className="font-display text-lg font-semibold text-[#e6ecf5]">Switch Game</h2>
+          <section className="mt-10 border-t border-[#213743] pt-7">
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <h2 className="font-display text-base font-bold text-white">More Games</h2>
               <button
                 type="button"
                 onClick={() => selectView('hub', 'all')}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-amber-400 hover:text-amber-300"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#00e701] hover:text-[#1fff20]"
               >
-                <span>All 17 games & ledger</span>
+                <span>All 18 games</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -567,23 +595,24 @@ export default function App() {
                     key={game.id}
                     type="button"
                     onClick={() => selectView(game.id)}
-                    className="flex flex-col rounded-lg border border-[#1f2938] bg-[#121721] px-4 py-3 text-left transition-colors hover:border-[#33435e] hover:bg-[#161d2a]"
+                    className="flex flex-col rounded-lg border border-[#2f4553] bg-[#0f212e] px-4 py-3 text-left transition-colors hover:border-[#4c697c] hover:bg-[#142a3a]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-[#f1f5f9]">{game.title}</span>
-                      <span className="font-mono text-[11px] tabular-nums text-[#7d8aa1]">
+                      <span className="text-sm font-semibold text-white">{game.title}</span>
+                      <span className="font-mono text-[11px] tabular-nums text-[#879cb0]">
                         {game.category === 'casino' ? 'Free Play' : quickStat(game.id)}
                       </span>
                     </div>
-                    <span className="mt-0.5 text-xs text-[#8e9ab0]">{game.subtitle}</span>
+                    <span className="mt-0.5 text-xs text-[#879cb0]">{game.subtitle}</span>
                   </button>
                 ))}
             </div>
           </section>
         )}
-      </main>
+        </main>
 
-      <Footer onSelectView={selectView} />
+        <Footer onSelectView={selectView} />
+      </div>
     </div>
   );
 }
