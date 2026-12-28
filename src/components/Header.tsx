@@ -29,6 +29,7 @@ export function Header({ activeView, hubFilter, balance, onSelectView }: HeaderP
       label: 'Slots',
       active:
         (activeView === 'hub' && hubFilter === 'slots') ||
+        activeView === 'ashfall' ||
         activeView === 'slots' ||
         activeView === 'slots5' ||
         activeView === 'fruitcascade',
@@ -103,7 +104,7 @@ export function Header({ activeView, hubFilter, balance, onSelectView }: HeaderP
               : 'text-[#8e9ab0]'
           }`}
         >
-          All 16
+          All 17
         </button>
         <button
           type="button"
@@ -114,7 +115,7 @@ export function Header({ activeView, hubFilter, balance, onSelectView }: HeaderP
               : 'text-[#8e9ab0]'
           }`}
         >
-          Slots (3)
+          Slots (4)
         </button>
         <button
           type="button"

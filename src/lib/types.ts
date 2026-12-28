@@ -9,6 +9,7 @@ export type ArcadeGameId =
   | 'simon';
 
 export type CasinoGameId =
+  | 'ashfall'
   | 'blackjack'
   | 'roulette'
   | 'crash'

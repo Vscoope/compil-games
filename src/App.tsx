@@ -37,6 +37,7 @@ import { SimonGame } from './components/games/SimonGame';
 import { BlackjackGame } from './components/casino/BlackjackGame';
 import { RouletteGame } from './components/casino/RouletteGame';
 import { CrashGame } from './components/casino/CrashGame';
+import { AshfallSlotGame } from './components/casino/AshfallSlotGame';
 import { SlotsGame } from './components/casino/SlotsGame';
 import { DiamondSlotsGame } from './components/casino/DiamondSlotsGame';
 import { ClusterSlotsGame } from './components/casino/ClusterSlotsGame';
@@ -58,6 +59,7 @@ const VALID_VIEWS: ViewId[] = [
   'blackjack',
   'roulette',
   'crash',
+  'ashfall',
   'slots',
   'slots5',
   'fruitcascade',
@@ -77,6 +79,7 @@ function readInitialRoute(): { view: ViewId; filter: HubFilter } {
 }
 
 const QUICK_PICKS: { id: GameId; title: string; subtitle: string; category: 'arcade' | 'casino' }[] = [
+  { id: 'ashfall', title: 'Ashfall', subtitle: '5×4 western · VS Wilds · 3 Buys', category: 'casino' },
   { id: 'slots', title: 'Classic Slots', subtitle: 'Fair 20-stop strip · 97.12% RTP', category: 'casino' },
   { id: 'slots5', title: 'Diamond 5×3', subtitle: '5 lines + Wild · 98.06% RTP', category: 'casino' },
   { id: 'fruitcascade', title: 'Cluster Cascade', subtitle: '5×5 tumbling · ~99.2% RTP', category: 'casino' },
@@ -482,6 +485,16 @@ export default function App() {
           />
         )}
 
+        {activeView === 'ashfall' && (
+          <AshfallSlotGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
         {activeView === 'slots' && (
           <SlotsGame
             balance={records.bankroll.balance}
@@ -542,7 +555,7 @@ export default function App() {
                 onClick={() => selectView('hub', 'all')}
                 className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-amber-400 hover:text-amber-300"
               >
-                <span>All 16 games & ledger</span>
+                <span>All 17 games & ledger</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>

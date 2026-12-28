@@ -59,7 +59,7 @@ export function AppSwitcher({ onOpenPlay, onOpenCasino, onOpenSlots }: AppSwitch
           <div className="mt-5 font-mono text-xs text-[#7d8aa1]">compil.me</div>
           <h2 className="mt-1 font-display text-2xl font-semibold text-[#f5f7fb]">Compil Play</h2>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-[#929fb5]">
-            16 browser games featuring Minesweeper, arcade classics, 3 fair virtual slots, and a
+            17 browser games featuring Minesweeper, arcade classics, 4 fair virtual slots, and a
             free-play casino starting at $10,000 in virtual credits.
           </p>
 

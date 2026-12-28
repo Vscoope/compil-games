@@ -46,7 +46,15 @@ export function GameHub({
     br.startingBalance > 0 ? Math.round((netPL / br.startingBalance) * 1000) / 10 : 0;
 
   const catalog: CatalogItem[] = [
-    // FAIR SLOTS (3)
+    // FAIR SLOTS (4)
+    {
+      id: 'ashfall',
+      category: 'casino',
+      isSlot: true,
+      title: 'Ashfall',
+      subtitle: '5×4 western · VS Expanding Wilds · 3 Bonus Buys',
+      stat: '~97% RTP',
+    },
     {
       id: 'slots',
       category: 'casino',
@@ -213,16 +221,16 @@ export function GameHub({
             Compil Play
           </h1>
           <p className="mt-1.5 text-sm text-[#7f8ba1]">
-            16 browser games · Fair CSPRNG slots with Bonus Buys · Virtual bankroll only
+            17 browser games · Fair CSPRNG slots with Bonus Buys · Virtual bankroll only
           </p>
         </div>
 
         <div className="inline-flex w-fit items-center gap-0.5 rounded-md border border-[#1d2534] bg-[#0e1219] p-0.5">
           {(
             [
-              { id: 'all', label: 'All (16)' },
-              { id: 'slots', label: 'Slots (3)' },
-              { id: 'casino', label: 'Casino (8)' },
+              { id: 'all', label: 'All (17)' },
+              { id: 'slots', label: 'Slots (4)' },
+              { id: 'casino', label: 'Casino (9)' },
               { id: 'arcade', label: 'Arcade (8)' },
             ] as { id: HubFilter; label: string }[]
           ).map((tab) => (
@@ -360,6 +368,40 @@ export function GameHub({
             </h2>
             <span className="text-xs text-[#6f7b91]">{visibleCasino.length} games</span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectGame('ashfall')}
+            className="group relative mb-4 flex w-full flex-col justify-between gap-4 overflow-hidden rounded-lg border border-[#273042] bg-[#0b0e14] p-5 text-left transition-colors hover:border-amber-500/50 sm:flex-row sm:items-center sm:p-6"
+          >
+            <img
+              src="/src/assets/images/ashfall_backdrop_1798442819537.jpg"
+              alt="Ashfall canyon backdrop"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090b0f]/94 via-[#090b0f]/75 to-[#090b0f]/55"
+            />
+            <div className="relative z-10 min-w-0">
+              <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-amber-400">
+                Featured Slot · 5×4 · 14 Lines
+              </div>
+              <div className="mt-1 font-display text-2xl font-bold tracking-wide text-[#f6f1e6]">
+                ASHFALL
+              </div>
+              <p className="mt-1 max-w-md text-xs text-[#b7c2d4]">
+                Expanding VS Duel Wild multipliers (2×–50×), organic 3+ FS triggers, Turbo, Autoplay,
+                and 3-tier Bonus Buys.
+              </p>
+            </div>
+            <span className="relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-amber-500 px-4 py-2 text-xs font-semibold text-[#090b0f] transition-colors group-hover:bg-amber-400">
+              Play Ashfall
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </button>
+
           <div className="divide-y divide-[#171d29] overflow-hidden rounded-lg border border-[#1c2331] bg-[#0e1219]">
             {visibleCasino.map((item) => (
               <button
