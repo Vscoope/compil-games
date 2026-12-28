@@ -220,7 +220,7 @@ export function Sidebar({
   const renderGroup = (title: string, items: SidebarItem[]) => (
     <div className="space-y-0.5">
       {!collapsed && (
-        <div className="px-3 pb-1 pt-2 text-[11px] font-semibold text-[#7b8fa1]">{title}</div>
+        <div className="px-3 pb-1 pt-2 text-[11px] font-semibold text-[#6b7280]">{title}</div>
       )}
       {items.map((item) => {
         const Icon = item.icon;
@@ -232,14 +232,14 @@ export function Sidebar({
             onClick={item.onClick}
             className={`flex w-full items-center gap-2.5 rounded px-2.5 py-1.5 text-left text-[13px] font-medium transition-colors ${
               item.active
-                ? 'bg-[#213743] text-white'
-                : 'text-[#b1bad3] hover:bg-[#1a2c38] hover:text-white'
+                ? 'bg-[#15181e] text-white'
+                : 'text-[#9ca3af] hover:bg-[#0e1014] hover:text-white'
             } ${collapsed ? 'justify-center px-0' : ''}`}
           >
             {item.gameId ? (
               <GameThumbIcon id={item.gameId} className="h-5 w-5" />
             ) : Icon ? (
-              <Icon className={`h-4 w-4 shrink-0 ${item.active ? 'text-[#00e701]' : 'text-[#879cb0]'}`} />
+              <Icon className={`h-4 w-4 shrink-0 ${item.active ? 'text-[#60a5fa]' : 'text-[#6b7280]'}`} />
             ) : null}
             {!collapsed && <span className="truncate">{item.label}</span>}
           </button>
@@ -249,10 +249,10 @@ export function Sidebar({
   );
 
   const railContent = (
-    <div className="flex h-full flex-col bg-[#0f212e] text-[#d5dceb]">
+    <div className="flex h-full flex-col bg-[#090b0e] text-[#e2e5ea]">
       {/* Sidebar Top Controls */}
       <div
-        className={`flex h-14 shrink-0 items-center border-b border-[#213743] px-3 ${
+        className={`flex h-14 shrink-0 items-center border-b border-[#15181e] px-3 ${
           collapsed ? 'justify-center' : 'justify-between'
         }`}
       >
@@ -260,13 +260,13 @@ export function Sidebar({
           type="button"
           onClick={onToggleCollapse}
           aria-label="Toggle sidebar"
-          className="hidden h-9 w-9 items-center justify-center rounded text-[#b1bad3] hover:bg-[#1a2c38] hover:text-white lg:flex"
+          className="hidden h-9 w-9 items-center justify-center rounded text-[#9ca3af] hover:bg-[#0e1014] hover:text-white lg:flex"
         >
           <Menu className="h-4 w-4" />
         </button>
 
         {!collapsed && (
-          <span className="hidden text-xs font-semibold text-[#879cb0] lg:inline">Menu</span>
+          <span className="hidden text-xs font-semibold text-[#6b7280] lg:inline">Menu</span>
         )}
 
         <span className="text-sm font-semibold text-white lg:hidden">Compil Play</span>
@@ -274,7 +274,7 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation menu"
-          className="flex h-8 w-8 items-center justify-center rounded text-[#b1bad3] hover:bg-[#1a2c38] hover:text-white lg:hidden"
+          className="flex h-8 w-8 items-center justify-center rounded text-[#9ca3af] hover:bg-[#0e1014] hover:text-white lg:hidden"
         >
           <X className="h-4 w-4" />
         </button>
@@ -283,30 +283,30 @@ export function Sidebar({
       {/* Scrollable Navigation Groups */}
       <div className="flex-1 space-y-3 overflow-y-auto px-2 py-3">
         {renderGroup('Featured', featured)}
-        <div className="border-t border-[#213743]" />
+        <div className="border-t border-[#15181e]" />
         {renderGroup('Slots', slots)}
-        <div className="border-t border-[#213743]" />
+        <div className="border-t border-[#15181e]" />
         {renderGroup('Originals & Casino', originals)}
-        <div className="border-t border-[#213743]" />
+        <div className="border-t border-[#15181e]" />
         {renderGroup('Arcade', arcade)}
       </div>
 
       {/* External App Switcher Link */}
-      <div className="shrink-0 border-t border-[#213743] p-2">
+      <div className="shrink-0 border-t border-[#15181e] p-2">
         <a
           href="https://framecut.compil.me/"
           target="_blank"
           rel="noopener noreferrer"
           title="FrameCut (framecut.compil.me)"
-          className={`flex w-full items-center gap-2.5 rounded bg-[#1a2c38] px-3 py-2.5 text-xs font-semibold text-[#d5dceb] transition-colors hover:bg-[#213743] hover:text-white ${
+          className={`flex w-full items-center gap-2.5 rounded bg-[#0e1014] px-3 py-2.5 text-xs font-semibold text-[#e2e5ea] transition-colors hover:bg-[#15181e] hover:text-white ${
             collapsed ? 'justify-center px-0' : ''
           }`}
         >
-          <Scissors className="h-4 w-4 shrink-0 text-[#00e701]" />
+          <Scissors className="h-4 w-4 shrink-0 text-[#60a5fa]" />
           {!collapsed && (
             <>
               <span className="flex-1 truncate">FrameCut</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#879cb0]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#6b7280]" />
             </>
           )}
         </a>
@@ -318,7 +318,7 @@ export function Sidebar({
     <>
       {/* Desktop Sticky Rail */}
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 border-r border-[#213743] transition-[width] duration-150 lg:block ${
+        className={`sticky top-0 hidden h-screen shrink-0 border-r border-[#15181e] transition-[width] duration-150 lg:block ${
           collapsed ? 'w-[60px]' : 'w-[216px]'
         }`}
       >
@@ -329,11 +329,11 @@ export function Sidebar({
       {mobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 z-50 flex bg-[#071118]/75 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex bg-[#040507]/75 backdrop-blur-xs lg:hidden"
         >
           <aside
             onClick={(e) => e.stopPropagation()}
-            className="h-full w-[240px] border-r border-[#2f4553] shadow-2xl"
+            className="h-full w-[240px] border-r border-[#262b36] shadow-2xl"
           >
             {railContent}
           </aside>

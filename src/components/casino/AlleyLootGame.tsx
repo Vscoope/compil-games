@@ -806,9 +806,9 @@ export function AlleyLootGame({
         return (
           <div
             key={key}
-            className="animate-coin-flip relative flex aspect-square flex-col items-center justify-center rounded-md border-2 border-[#00e701] bg-gradient-to-b from-[#134e2a] to-[#0a2a17] shadow-inner"
+            className="animate-coin-flip relative flex aspect-square flex-col items-center justify-center rounded-md border-2 border-[#2563eb] bg-gradient-to-b from-[#172b47] to-[#101c2e] shadow-inner"
           >
-            <Clover className="h-5 w-5 text-[#00e701] sm:h-6 sm:w-6" />
+            <Clover className="h-5 w-5 text-[#34d399] sm:h-6 sm:w-6" />
             <span className="mt-0.5 font-mono text-xs font-bold text-white sm:text-sm">
               {revealed.value}×
             </span>
@@ -832,13 +832,13 @@ export function AlleyLootGame({
         revealed.kind === 'gold'
           ? 'border-amber-300 bg-gradient-to-b from-[#7a5409] to-[#3f2903] text-amber-200'
           : revealed.kind === 'silver'
-            ? 'border-slate-300 bg-gradient-to-b from-[#3f5062] to-[#1e2833] text-slate-100'
+            ? 'border-slate-300 bg-gradient-to-b from-[#333a47] to-[#171a21] text-slate-100'
             : 'border-[#c47e45] bg-gradient-to-b from-[#593319] to-[#2d180a] text-[#f2be8e]';
       return (
         <div
           key={key}
           className={`animate-coin-flip relative flex aspect-square flex-col items-center justify-center rounded-md border-2 ${coinPalette} ${
-            revealed.boosted ? 'ring-2 ring-[#00e701]' : ''
+            revealed.boosted ? 'ring-2 ring-[#10b981]' : ''
           }`}
         >
           <Coins className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -851,7 +851,7 @@ export function AlleyLootGame({
 
     const goldenFrame = isGolden
       ? 'border-amber-400 bg-[#3a2d0d]/85 ring-1 ring-amber-400/70'
-      : 'border-[#263a49] bg-[#13232f]';
+      : 'border-[#212630] bg-[#12151a]';
 
     const imgUrl = SYM_IMAGES[sym];
     if (imgUrl) {
@@ -880,10 +880,10 @@ export function AlleyLootGame({
         <div
           key={key}
           className={`relative flex aspect-square flex-col items-center justify-center rounded-md border ${
-            isGolden ? 'border-amber-400 bg-[#3a2d0d]' : 'border-[#00e701]/70 bg-[#102d1d]'
+            isGolden ? 'border-amber-400 bg-[#3a2d0d]' : 'border-[#2563eb]/70 bg-[#122136]'
           } ${isBurst ? 'animate-cluster-burst' : isDropped ? 'animate-reel-drop' : 'opacity-25'}`}
         >
-          <span className="font-display text-sm font-bold tracking-wider text-[#00e701] sm:text-base">
+          <span className="font-display text-sm font-bold tracking-wider text-[#34d399] sm:text-base">
             WILD
           </span>
         </div>
@@ -895,10 +895,10 @@ export function AlleyLootGame({
         <div
           key={key}
           className={`relative flex aspect-square flex-col items-center justify-center rounded-md border ${
-            isGolden ? 'border-amber-400 bg-[#3a2d0d]' : 'border-[#1475e1] bg-[#10253d]'
+            isGolden ? 'border-amber-400 bg-[#3a2d0d]' : 'border-[#2563eb] bg-[#151921]'
           } ${isBurst ? 'animate-cluster-burst' : isDropped ? 'animate-reel-drop' : 'opacity-25'}`}
         >
-          <Camera className="h-5 w-5 text-[#66b0ff] sm:h-6 sm:w-6" />
+          <Camera className="h-5 w-5 text-[#3b82f6] sm:h-6 sm:w-6" />
           <span className="mt-0.5 font-mono text-[10px] font-bold tracking-wider text-white sm:text-xs">
             FS
           </span>
@@ -911,12 +911,12 @@ export function AlleyLootGame({
       sym === 4
         ? 'text-[#f26464]'
         : sym === 5
-          ? 'text-[#66b0ff]'
+          ? 'text-[#3b82f6]'
           : sym === 6
             ? 'text-[#e5c158]'
             : sym === 7
-              ? 'text-[#5cd69a]'
-              : 'text-[#b1bad3]';
+              ? 'text-[#bfdbfe]'
+              : 'text-[#9ca3af]';
 
     return (
       <div
@@ -933,26 +933,26 @@ export function AlleyLootGame({
   // Dynamic background color shift during Bonus Rounds
   const stageTint =
     bonusMode === 'heist'
-      ? 'from-[#2e0c14]/75 via-[#18101c]/70 to-[#0f212e]/95'
+      ? 'from-[#2e0c14]/75 via-[#18101c]/70 to-[#090b0e]/95'
       : bonusMode === 'luck'
-        ? 'from-[#0d2e22]/75 via-[#0f212e]/70 to-[#0f212e]/95'
-        : 'from-[#0f212e]/62 via-[#0f212e]/48 to-[#0f212e]/90';
+        ? 'from-[#101c2e]/75 via-[#090b0e]/70 to-[#090b0e]/95'
+        : 'from-[#090b0e]/62 via-[#090b0e]/48 to-[#090b0e]/90';
 
   return (
     <section className="animate-panel-in">
       {/* Authentic Stake-Style 2-Column Game Shell (Left Controls Rail + Right Game Stage) */}
-      <div className="overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] shadow-xl">
+      <div className="overflow-hidden rounded-lg border border-[#262b36] bg-[#090b0e] shadow-xl">
         <div className="grid lg:grid-cols-[288px_1fr]">
           {/* LEFT CONTROL PANEL (Stake Originals style) */}
-          <aside className="order-2 flex flex-col gap-3.5 border-t border-[#2f4553] bg-[#213743] p-4 lg:order-1 lg:border-r lg:border-t-0">
+          <aside className="order-2 flex flex-col gap-3.5 border-t border-[#262b36] bg-[#15181e] p-4 lg:order-1 lg:border-r lg:border-t-0">
             {/* Manual / Auto Segmented Control */}
-            <div className="flex rounded-full bg-[#0f212e] p-1">
+            <div className="flex rounded-full bg-[#090b0e] p-1">
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={() => setControlMode('manual')}
                 className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
-                  controlMode === 'manual' ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+                  controlMode === 'manual' ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
                 }`}
               >
                 Manual
@@ -962,7 +962,7 @@ export function AlleyLootGame({
                 disabled={isBusy}
                 onClick={() => setControlMode('auto')}
                 className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
-                  controlMode === 'auto' ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+                  controlMode === 'auto' ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
                 }`}
               >
                 Auto
@@ -972,12 +972,12 @@ export function AlleyLootGame({
             {/* Bet Amount Field */}
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-                <span className="font-mono tabular-nums text-[#b1bad3]">
+                <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+                <span className="font-mono tabular-nums text-[#9ca3af]">
                   {formatMoney(shownBalance)}
                 </span>
               </div>
-              <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553] focus-within:ring-[#557086]">
+              <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36] focus-within:ring-[#475569]">
                 <input
                   type="number"
                   min={10}
@@ -993,7 +993,7 @@ export function AlleyLootGame({
                   type="button"
                   disabled={isBusy || bonusMode !== 'none'}
                   onClick={() => setScaledBet(0.5)}
-                  className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+                  className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
                 >
                   ½
                 </button>
@@ -1001,7 +1001,7 @@ export function AlleyLootGame({
                   type="button"
                   disabled={isBusy || bonusMode !== 'none'}
                   onClick={() => setScaledBet(2)}
-                  className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+                  className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
                 >
                   2×
                 </button>
@@ -1018,9 +1018,9 @@ export function AlleyLootGame({
 
             {/* Auto Options */}
             {controlMode === 'auto' && (
-              <div className="space-y-3 rounded bg-[#1a2c38] p-3">
+              <div className="space-y-3 rounded bg-[#0e1014] p-3">
                 <div>
-                  <div className="mb-1.5 text-xs font-medium text-[#b1bad3]">Number of Spins</div>
+                  <div className="mb-1.5 text-xs font-medium text-[#9ca3af]">Number of Spins</div>
                   <div className="grid grid-cols-3 gap-1">
                     {[10, 25, 50].map((n) => (
                       <button
@@ -1030,8 +1030,8 @@ export function AlleyLootGame({
                         onClick={() => setAutoCountInput(n)}
                         className={`rounded py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                           autoCountInput === n
-                            ? 'bg-[#2f4553] text-white'
-                            : 'bg-[#0f212e] text-[#b1bad3] hover:text-white'
+                            ? 'bg-[#262b36] text-white'
+                            : 'bg-[#090b0e] text-[#9ca3af] hover:text-white'
                         }`}
                       >
                         {n}
@@ -1039,13 +1039,13 @@ export function AlleyLootGame({
                     ))}
                   </div>
                 </div>
-                <label className="flex cursor-pointer items-center justify-between text-xs text-[#b1bad3]">
+                <label className="flex cursor-pointer items-center justify-between text-xs text-[#9ca3af]">
                   <span>Stop on Bonus</span>
                   <input
                     type="checkbox"
                     checked={stopOnBonus}
                     onChange={(e) => setStopOnBonus(e.target.checked)}
-                    className="h-4 w-4 accent-[#00e701]"
+                    className="h-4 w-4 accent-[#2563eb]"
                   />
                 </label>
               </div>
@@ -1056,7 +1056,7 @@ export function AlleyLootGame({
               <button
                 type="button"
                 onClick={onResetBankroll}
-                className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] transition-colors hover:bg-[#1fff20]"
+                className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] transition-colors hover:bg-[#3b82f6]"
               >
                 New Life ($10,000)
               </button>
@@ -1068,7 +1068,7 @@ export function AlleyLootGame({
                 className={`flex w-full items-center justify-center gap-2 rounded py-3.5 text-sm font-bold transition-colors active:scale-[0.99] disabled:opacity-50 ${
                   autoRemaining > 0
                     ? 'bg-[#e9113c] text-white hover:bg-[#ff2b55]'
-                    : 'bg-[#00e701] text-[#013e01] hover:bg-[#1fff20]'
+                    : 'bg-[#2563eb] text-[#ffffff] hover:bg-[#3b82f6]'
                 }`}
               >
                 {autoRemaining > 0 ? (
@@ -1091,38 +1091,38 @@ export function AlleyLootGame({
               type="button"
               disabled={isBusy || bonusMode !== 'none'}
               onClick={() => setShowBuyModal(true)}
-              className="flex w-full items-center justify-center gap-2 rounded border border-[#2f4553] bg-[#1475e1] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#2385f0] disabled:opacity-40"
+              className="flex w-full items-center justify-center gap-2 rounded border border-[#262b36] bg-[#2563eb] py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#2563eb] disabled:opacity-40"
             >
               <Zap className="h-3.5 w-3.5" />
               <span>Buy Bonus</span>
             </button>
 
             {/* Quick Readout Box */}
-            <div className="mt-auto space-y-2 rounded bg-[#0f212e] p-3 text-xs">
+            <div className="mt-auto space-y-2 rounded bg-[#090b0e] p-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#b1bad3]">Last Win</span>
+                <span className="text-[#9ca3af]">Last Win</span>
                 <span
                   className={`font-mono font-semibold tabular-nums ${
-                    spinWin > 0 ? 'text-[#00e701]' : 'text-[#879097]'
+                    spinWin > 0 ? 'text-[#34d399]' : 'text-[#6b7280]'
                   }`}
                 >
                   {spinWin > 0 ? formatMoney(spinWin) : '$0'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#b1bad3]">Golden Cells</span>
+                <span className="text-[#9ca3af]">Golden Cells</span>
                 <span className="font-mono font-semibold tabular-nums text-amber-300">
                   {goldenCells.size} / 30
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#b1bad3]">Net P/L</span>
+                <span className="text-[#9ca3af]">Net P/L</span>
                 <span
                   className={`font-mono font-semibold tabular-nums ${
                     lastDelta === null || lastDelta === 0
-                      ? 'text-[#879097]'
+                      ? 'text-[#6b7280]'
                       : lastDelta > 0
-                        ? 'text-[#00e701]'
+                        ? 'text-[#34d399]'
                         : 'text-[#ed4163]'
                   }`}
                 >
@@ -1133,7 +1133,7 @@ export function AlleyLootGame({
           </aside>
 
           {/* RIGHT GAME STAGE */}
-          <div className="relative order-1 flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#0f212e] p-4 sm:p-6 lg:order-2">
+          <div className="relative order-1 flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#090b0e] p-4 sm:p-6 lg:order-2">
             {/* Parisian Alley Artwork Backdrop + Bonus Hue Shift */}
             <img
               src={BACKDROP_URL}
@@ -1152,18 +1152,18 @@ export function AlleyLootGame({
                 <h1 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
                   Alley Loot
                 </h1>
-                <span className="text-xs text-[#b1bad3]">
+                <span className="text-xs text-[#9ca3af]">
                   6×5 Cluster · Golden Squares · Coin Collector
                 </span>
               </div>
 
               {bonusMode !== 'none' ? (
-                <div className="rounded bg-[#0f212e]/90 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#00e701] ring-1 ring-[#00e701]/50">
+                <div className="rounded bg-[#090b0e]/90 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#34d399] ring-1 ring-[#10b981]/50">
                   {bonusMode === 'heist' ? 'Grand Heist' : 'Luck of the Alley'} · {freeLeft} left ·{' '}
                   {formatMoney(bonusWinTotal)}
                 </div>
               ) : anticipation ? (
-                <div className="rounded bg-[#1475e1]/90 px-3 py-1 text-xs font-semibold text-white">
+                <div className="rounded bg-[#2563eb]/90 px-3 py-1 text-xs font-semibold text-white">
                   2 Scatters landed
                 </div>
               ) : null}
@@ -1171,7 +1171,7 @@ export function AlleyLootGame({
 
             {/* 6x5 Cluster Grid */}
             <div
-              className={`relative z-10 mx-auto w-full max-w-[600px] rounded-lg border border-[#2f4553] bg-[#0b1923]/92 p-2 shadow-2xl sm:p-3 ${
+              className={`relative z-10 mx-auto w-full max-w-[600px] rounded-lg border border-[#262b36] bg-[#07080b]/92 p-2 shadow-2xl sm:p-3 ${
                 shaking ? 'animate-stage-shake' : ''
               }`}
             >
@@ -1186,9 +1186,9 @@ export function AlleyLootGame({
                 <button
                   type="button"
                   onClick={() => setWinBanner(null)}
-                  className="animate-win-pop absolute inset-0 z-20 flex flex-col items-center justify-center rounded-lg bg-[#0b1923]/84 text-center backdrop-blur-[2px]"
+                  className="animate-win-pop absolute inset-0 z-20 flex flex-col items-center justify-center rounded-lg bg-[#07080b]/84 text-center backdrop-blur-[2px]"
                 >
-                  <span className="font-display text-3xl font-bold tracking-wide text-[#00e701] sm:text-5xl">
+                  <span className="font-display text-3xl font-bold tracking-wide text-[#34d399] sm:text-5xl">
                     {winBanner.label}
                   </span>
                   <span className="mt-2 font-mono text-3xl font-bold tabular-nums text-white sm:text-4xl">
@@ -1202,14 +1202,14 @@ export function AlleyLootGame({
             </div>
 
             {/* Status Line */}
-            <div className="relative z-10 mt-3 min-h-[20px] text-center text-xs font-medium text-[#d5dceb]">
+            <div className="relative z-10 mt-3 min-h-[20px] text-center text-xs font-medium text-[#e2e5ea]">
               {statusNote || 'Match 5+ connected symbols to mark Golden Squares, then land a Rainbow to reveal Coins.'}
             </div>
           </div>
         </div>
 
         {/* Authentic Stake Bottom Utility Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2f4553] bg-[#0f212e] px-4 py-2.5 text-xs text-[#b1bad3]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262b36] bg-[#090b0e] px-4 py-2.5 text-xs text-[#9ca3af]">
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -1219,7 +1219,7 @@ export function AlleyLootGame({
               }}
               aria-pressed={turbo}
               className={`flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium transition-colors ${
-                turbo ? 'bg-[#213743] text-[#00e701]' : 'hover:bg-[#1a2c38] hover:text-white'
+                turbo ? 'bg-[#15181e] text-[#34d399]' : 'hover:bg-[#0e1014] hover:text-white'
               }`}
             >
               <FastForward className="h-3.5 w-3.5" />
@@ -1228,7 +1228,7 @@ export function AlleyLootGame({
             <button
               type="button"
               onClick={onToggleMute}
-              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium hover:bg-[#1a2c38] hover:text-white"
+              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium hover:bg-[#0e1014] hover:text-white"
             >
               {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
               <span>{muted ? 'Muted' : 'Audio'}</span>
@@ -1236,7 +1236,7 @@ export function AlleyLootGame({
             <button
               type="button"
               onClick={() => setShowPaytable(true)}
-              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium hover:bg-[#1a2c38] hover:text-white"
+              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium hover:bg-[#0e1014] hover:text-white"
             >
               <Info className="h-3.5 w-3.5" />
               <span>Paytable</span>
@@ -1248,9 +1248,9 @@ export function AlleyLootGame({
             <button
               type="button"
               onClick={() => setShowFairness(true)}
-              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold text-white hover:bg-[#1a2c38]"
+              className="flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold text-white hover:bg-[#0e1014]"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-[#00e701]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#34d399]" />
               <span>Fairness</span>
             </button>
           </div>
@@ -1261,16 +1261,16 @@ export function AlleyLootGame({
       {showBuyModal && (
         <div
           onClick={() => setShowBuyModal(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071118]/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040507]/80 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[520px] rounded-lg border border-[#2f4553] bg-[#1a2c38] p-5 shadow-2xl"
+            className="w-full max-w-[520px] rounded-lg border border-[#262b36] bg-[#0e1014] p-5 shadow-2xl"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-[#2f4553] pb-3">
+            <div className="mb-4 flex items-center justify-between border-b border-[#262b36] pb-3">
               <div>
                 <h2 className="text-base font-bold text-white">Buy Bonus</h2>
-                <p className="text-xs text-[#b1bad3]">
+                <p className="text-xs text-[#9ca3af]">
                   Base bet {formatMoney(baseBet)} · Virtual credits only
                 </p>
               </div>
@@ -1278,7 +1278,7 @@ export function AlleyLootGame({
                 type="button"
                 onClick={() => setShowBuyModal(false)}
                 aria-label="Close Bonus Buy"
-                className="rounded p-1.5 text-[#b1bad3] hover:bg-[#213743] hover:text-white"
+                className="rounded p-1.5 text-[#9ca3af] hover:bg-[#15181e] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1291,14 +1291,14 @@ export function AlleyLootGame({
                 return (
                   <div
                     key={opt.id}
-                    className="flex flex-col justify-between gap-3 rounded border border-[#2f4553] bg-[#213743] p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 rounded border border-[#262b36] bg-[#15181e] p-4 sm:flex-row sm:items-center"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-white">{opt.name}</span>
-                        <span className="text-[11px] font-medium text-[#b1bad3]">{opt.tag}</span>
+                        <span className="text-[11px] font-medium text-[#9ca3af]">{opt.tag}</span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#b1bad3]">{opt.summary}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#9ca3af]">{opt.summary}</p>
                     </div>
                     <button
                       type="button"
@@ -1307,7 +1307,7 @@ export function AlleyLootGame({
                       className={`shrink-0 whitespace-nowrap rounded px-4 py-2 font-mono text-xs font-bold tabular-nums transition-colors disabled:opacity-35 ${
                         opt.id === 'feature' && featureSpins
                           ? 'bg-[#e9113c] text-white'
-                          : 'bg-[#00e701] text-[#013e01] hover:bg-[#1fff20]'
+                          : 'bg-[#2563eb] text-[#ffffff] hover:bg-[#3b82f6]'
                       }`}
                     >
                       {opt.id === 'feature'
@@ -1328,30 +1328,30 @@ export function AlleyLootGame({
       {showPaytable && (
         <div
           onClick={() => setShowPaytable(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071118]/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040507]/80 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] w-full max-w-[560px] overflow-y-auto rounded-lg border border-[#2f4553] bg-[#1a2c38] p-5 shadow-2xl"
+            className="max-h-[88vh] w-full max-w-[560px] overflow-y-auto rounded-lg border border-[#262b36] bg-[#0e1014] p-5 shadow-2xl"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-[#2f4553] pb-3">
+            <div className="mb-4 flex items-center justify-between border-b border-[#262b36] pb-3">
               <h2 className="text-base font-bold text-white">Alley Loot Paytable & Rules</h2>
               <button
                 type="button"
                 onClick={() => setShowPaytable(false)}
                 aria-label="Close Paytable"
-                className="rounded p-1.5 text-[#b1bad3] hover:bg-[#213743] hover:text-white"
+                className="rounded p-1.5 text-[#9ca3af] hover:bg-[#15181e] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mb-4 space-y-2 text-xs leading-relaxed text-[#b1bad3]">
+            <div className="mb-4 space-y-2 text-xs leading-relaxed text-[#9ca3af]">
               <p>
                 <strong className="text-white">Cluster Cascades:</strong> Connect 5+ matching symbols horizontally or vertically. Winning tiles pop, new symbols drop down, and every winning cell turns into a <strong className="text-amber-300">Golden Square</strong>.
               </p>
               <p>
-                <strong className="text-white">Rainbow Reveal:</strong> When a Rainbow lands, all Golden Squares reveal <strong className="text-[#f2be8e]">Bronze (0.2×–4×)</strong>, <strong className="text-slate-100">Silver (5×–20×)</strong>, or <strong className="text-amber-300">Gold Coins (25×–100×)</strong>, plus <strong className="text-[#00e701]">Clovers (2×–10×)</strong> that multiply adjacent coins and <strong className="text-amber-200">Collector Pots</strong> that absorb the board total.
+                <strong className="text-white">Rainbow Reveal:</strong> When a Rainbow lands, all Golden Squares reveal <strong className="text-[#f2be8e]">Bronze (0.2×–4×)</strong>, <strong className="text-slate-100">Silver (5×–20×)</strong>, or <strong className="text-amber-300">Gold Coins (25×–100×)</strong>, plus <strong className="text-[#34d399]">Clovers (2×–10×)</strong> that multiply adjacent coins and <strong className="text-amber-200">Collector Pots</strong> that absorb the board total.
               </p>
               <p>
                 <strong className="text-white">Bonus Rounds:</strong> 3 Scatters award 12 <em>Luck of the Alley</em> spins (Golden Squares stay until revealed). 4+ Scatters award 12 <em>Grand Heist</em> spins (Golden Squares persist all bonus).
@@ -1360,7 +1360,7 @@ export function AlleyLootGame({
 
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#2f4553] text-[#b1bad3]">
+                <tr className="border-b border-[#262b36] text-[#9ca3af]">
                   <th className="pb-2 font-medium">Symbol</th>
                   <th className="pb-2 text-right font-medium">5</th>
                   <th className="pb-2 text-right font-medium">6</th>
@@ -1370,7 +1370,7 @@ export function AlleyLootGame({
                   <th className="pb-2 text-right font-medium">13+</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#213743] text-white">
+              <tbody className="divide-y divide-[#15181e] text-white">
                 {CLUSTER_PAYS.map((row, idx) => (
                   <tr key={idx}>
                     <td className="py-1.5 font-medium">{SYMBOL_LABELS[idx]}</td>
@@ -1378,7 +1378,7 @@ export function AlleyLootGame({
                       <td
                         key={bIdx}
                         className={`py-1.5 text-right font-mono tabular-nums ${
-                          bIdx === row.length - 1 ? 'font-semibold text-[#00e701]' : 'text-[#d5dceb]'
+                          bIdx === row.length - 1 ? 'font-semibold text-[#34d399]' : 'text-[#e2e5ea]'
                         }`}
                       >
                         {val.toFixed(2)}×

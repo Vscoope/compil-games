@@ -1,188 +1,306 @@
-import { useId } from 'react';
 import type { GameId } from '../lib/types';
 
-export const GAME_IMAGE_COVERS: Partial<Record<GameId, { src: string; scaleClass?: string }>> = {
-  alleyloot: { src: '/src/assets/images/sym_bandit_badge_1798443673803.jpg' },
-  ashfall: { src: '/src/assets/images/ashfall_backdrop_1798442819537.jpg' },
-  mines: { src: '/src/assets/images/cover_mines_1798444684554.jpg', scaleClass: 'scale-[1.12]' },
-  plinko: { src: '/src/assets/images/cover_plinko_1798444685002.jpg' },
-  dice: { src: '/src/assets/images/cover_dice_1798444687159.jpg', scaleClass: 'scale-[1.12]' },
-  limbo: { src: '/src/assets/images/cover_limbo_1798444686196.jpg' },
-  towers: { src: '/src/assets/images/cover_towers_1798444687223.jpg', scaleClass: 'scale-[1.12]' },
-  crash: { src: '/src/assets/images/cover_crash_1798444687483.jpg', scaleClass: 'scale-[1.12]' },
-};
-
-const GAME_ALT_LABELS: Partial<Record<GameId, string>> = {
-  alleyloot: 'Alley Loot cover art',
-  ashfall: 'Ashfall cover art',
-  mines: 'Mines cover art',
-  plinko: 'Plinko cover art',
-  dice: 'Dice cover art',
-  limbo: 'Limbo cover art',
-  towers: 'Towers cover art',
-  crash: 'Crash cover art',
-};
-
 /**
- * Rich, bespoke SVG poster art for every remaining game so ALL 23 games have
- * distinct, vibrant illustrated cover cards instead of bare wireframe icons.
+ * Clean editorial vector cover system across all 23 games.
+ * Each card uses a muted matte surface, subtle architectural linework,
+ * and a single crisp flat-vector emblem — zero AI renders or neon glow.
  */
 export function GameCoverArt({ id, className = 'h-full w-full' }: { id: GameId; className?: string }) {
-  const uid = useId().replace(/:/g, '');
-  const img = GAME_IMAGE_COVERS[id];
-  if (img) {
-    return (
-      <img
-        src={img.src}
-        alt={GAME_ALT_LABELS[id] ?? id}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        className={`${className} object-cover ${img.scaleClass || ''}`}
-      />
-    );
-  }
-
   switch (id) {
+    case 'alleyloot':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#171b24" />
+          <g stroke="#262d3b" strokeWidth="1">
+            <rect x="18" y="34" width="24" height="24" rx="4" fill="#1f2533" />
+            <rect x="48" y="34" width="24" height="24" rx="4" fill="#2563eb" fillOpacity="0.22" stroke="#3b82f6" />
+            <rect x="78" y="34" width="24" height="24" rx="4" fill="#1f2533" />
+            <rect x="18" y="64" width="24" height="24" rx="4" fill="#2563eb" fillOpacity="0.22" stroke="#3b82f6" />
+            <rect x="48" y="64" width="24" height="24" rx="4" fill="#f59e0b" fillOpacity="0.22" stroke="#f59e0b" />
+            <rect x="78" y="64" width="24" height="24" rx="4" fill="#1f2533" />
+            <rect x="18" y="94" width="24" height="24" rx="4" fill="#1f2533" />
+            <rect x="48" y="94" width="24" height="24" rx="4" fill="#2563eb" fillOpacity="0.22" stroke="#3b82f6" />
+            <rect x="78" y="94" width="24" height="24" rx="4" fill="#1f2533" />
+          </g>
+          <circle cx="60" cy="76" r="6" fill="#f59e0b" />
+          <circle cx="30" cy="76" r="4" fill="#60a5fa" />
+          <circle cx="60" cy="46" r="4" fill="#60a5fa" />
+          <circle cx="60" cy="106" r="4" fill="#60a5fa" />
+        </svg>
+      );
+
+    case 'ashfall':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#1f1916" />
+          <g stroke="#342822" strokeWidth="1" fill="none">
+            <line x1="16" y1="80" x2="104" y2="80" />
+            <line x1="60" y1="28" x2="60" y2="132" />
+            <circle cx="60" cy="80" r="34" />
+          </g>
+          <polygon
+            points="60,34 69,62 98,62 74,79 83,108 60,91 37,108 46,79 22,62 51,62"
+            fill="none"
+            stroke="#e59d5c"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="60" cy="74" r="6" fill="#e59d5c" />
+        </svg>
+      );
+
+    case 'mines':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#131c26" />
+          {/* Clean 3x3 recessed grid */}
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => {
+              const x = 18 + c * 30;
+              const y = 38 + r * 30;
+              const isGem = (r === 0 && c === 1) || (r === 1 && c === 0) || (r === 2 && c === 2);
+              const isMine = r === 1 && c === 2;
+              return (
+                <g key={`${r}-${c}`}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width="24"
+                    height="24"
+                    rx="5"
+                    fill={isGem ? '#17333e' : isMine ? '#311a22' : '#1b2633'}
+                    stroke={isGem ? '#38bdf8' : isMine ? '#f43f5e' : '#283647'}
+                    strokeWidth="1.2"
+                  />
+                  {isGem && (
+                    <polygon
+                      points={`${x + 12},${y + 5} ${x + 19},${y + 12} ${x + 12},${y + 19} ${x + 5},${y + 12}`}
+                      fill="#38bdf8"
+                    />
+                  )}
+                  {isMine && <circle cx={x + 12} cy={y + 12} r="5.5" fill="#f43f5e" />}
+                </g>
+              );
+            }),
+          )}
+        </svg>
+      );
+
+    case 'plinko':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#151822" />
+          {[0, 1, 2, 3, 4].map((row) =>
+            Array.from({ length: row + 2 }).map((_, col) => {
+              const count = row + 2;
+              const x = 60 + (col - (count - 1) / 2) * 16;
+              const y = 40 + row * 17;
+              return <circle key={`${row}-${col}`} cx={x} cy={y} r="2.6" fill="#cbd5e1" />;
+            }),
+          )}
+          <circle cx="60" cy="64" r="5" fill="#3b82f6" />
+          <path d="M60 64 Q52 79 44 92 Q50 105 52 118" fill="none" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.7" />
+          {[
+            { x: 18, c: '#f43f5e' },
+            { x: 36, c: '#60a5fa' },
+            { x: 54, c: '#334155' },
+            { x: 72, c: '#60a5fa' },
+            { x: 90, c: '#f43f5e' },
+          ].map((bin) => (
+            <rect key={bin.x} x={bin.x} y="122" width="14" height="9" rx="2" fill={bin.c} />
+          ))}
+        </svg>
+      );
+
+    case 'dice':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#161b21" />
+          <g transform="rotate(-12 46 72)">
+            <rect x="26" y="52" width="40" height="40" rx="8" fill="#f4f5f7" />
+            <circle cx="37" cy="63" r="3.2" fill="#0f172a" />
+            <circle cx="55" cy="81" r="3.2" fill="#0f172a" />
+            <circle cx="46" cy="72" r="3.2" fill="#2563eb" />
+          </g>
+          <g transform="rotate(10 74 92)">
+            <rect x="54" y="72" width="40" height="40" rx="8" fill="#2563eb" />
+            <circle cx="65" cy="83" r="3.2" fill="#ffffff" />
+            <circle cx="83" cy="83" r="3.2" fill="#ffffff" />
+            <circle cx="65" cy="101" r="3.2" fill="#ffffff" />
+            <circle cx="83" cy="101" r="3.2" fill="#ffffff" />
+          </g>
+        </svg>
+      );
+
+    case 'limbo':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#121e21" />
+          <g stroke="#1f3136" strokeWidth="1">
+            <line x1="20" y1="45" x2="100" y2="45" />
+            <line x1="20" y1="80" x2="100" y2="80" />
+            <line x1="20" y1="115" x2="100" y2="115" />
+          </g>
+          <line x1="26" y1="118" x2="90" y2="42" stroke="#10b981" strokeWidth="3.2" strokeLinecap="round" />
+          <polygon points="94,37 78,42 88,54" fill="#10b981" />
+          <circle cx="26" cy="118" r="4" fill="#f4f5f7" />
+        </svg>
+      );
+
+    case 'towers':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#1a1822" />
+          {[0, 1, 2, 3, 4].map((r) =>
+            [0, 1, 2].map((c) => {
+              const x = 26 + c * 24;
+              const y = 34 + r * 20;
+              const active =
+                (r === 4 && c === 1) || (r === 3 && c === 0) || (r === 2 && c === 2) || (r === 1 && c === 1);
+              const top = r === 0 && c === 1;
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={x}
+                  y={y}
+                  width="20"
+                  height="15"
+                  rx="3"
+                  fill={top ? '#f4f5f7' : active ? '#3b82f6' : '#262332'}
+                  stroke={active ? '#60a5fa' : '#353145'}
+                  strokeWidth="1"
+                />
+              );
+            }),
+          )}
+        </svg>
+      );
+
+    case 'crash':
+      return (
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#141821" />
+          <g stroke="#222938" strokeWidth="1">
+            <line x1="20" y1="36" x2="20" y2="122" />
+            <line x1="20" y1="122" x2="102" y2="122" />
+            <line x1="20" y1="92" x2="102" y2="92" strokeDasharray="2 3" />
+            <line x1="20" y1="62" x2="102" y2="62" strokeDasharray="2 3" />
+          </g>
+          <path d="M20 122 Q60 116 94 42 L94 122 Z" fill="#3b82f6" fillOpacity="0.14" />
+          <path d="M20 122 Q60 116 94 42" fill="none" stroke="#60a5fa" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="94" cy="42" r="4.5" fill="#f4f5f7" stroke="#3b82f6" strokeWidth="2" />
+        </svg>
+      );
+
     case 'slots':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-slots-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#3c1b29" />
-              <stop offset="100%" stopColor="#140c18" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-slots-${uid})`} />
-          <rect x="16" y="24" width="128" height="72" rx="10" fill="#0f1b26" stroke="#f5b800" strokeWidth="3" />
-          <rect x="24" y="32" width="34" height="56" rx="5" fill="#182b3a" />
-          <rect x="63" y="32" width="34" height="56" rx="5" fill="#182b3a" />
-          <rect x="102" y="32" width="34" height="56" rx="5" fill="#182b3a" />
-          <text x="41" y="71" textAnchor="middle" fill="#ff4d6d" fontSize="34" fontWeight="900" fontFamily="system-ui">7</text>
-          <text x="80" y="71" textAnchor="middle" fill="#f5c400" fontSize="34" fontWeight="900" fontFamily="system-ui">7</text>
-          <text x="119" y="71" textAnchor="middle" fill="#00e701" fontSize="34" fontWeight="900" fontFamily="system-ui">7</text>
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#1d1820" />
+          <rect x="16" y="48" width="88" height="64" rx="8" fill="#120f14" stroke="#392f3d" strokeWidth="1.5" />
+          <rect x="22" y="54" width="22" height="52" rx="4" fill="#1c171f" />
+          <rect x="49" y="54" width="22" height="52" rx="4" fill="#271f2b" />
+          <rect x="76" y="54" width="22" height="52" rx="4" fill="#1c171f" />
+          <text x="33" y="89" textAnchor="middle" fill="#e5e7eb" fontSize="24" fontWeight="700" fontFamily="system-ui">7</text>
+          <text x="60" y="89" textAnchor="middle" fill="#f43f5e" fontSize="24" fontWeight="800" fontFamily="system-ui">7</text>
+          <text x="87" y="89" textAnchor="middle" fill="#e5e7eb" fontSize="24" fontWeight="700" fontFamily="system-ui">7</text>
         </svg>
       );
 
     case 'slots5':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-d5-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0f3454" />
-              <stop offset="100%" stopColor="#091827" />
-            </linearGradient>
-            <linearGradient id={`gem-blue-${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9ce7ff" />
-              <stop offset="55%" stopColor="#26a0f5" />
-              <stop offset="100%" stopColor="#1255b8" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-d5-${uid})`} />
-          <polygon points="80,18 118,46 80,104 42,46" fill={`url(#gem-blue-${uid})`} stroke="#d9f5ff" strokeWidth="2.5" />
-          <polygon points="80,18 98,46 80,104 62,46" fill="#6fd4ff" opacity="0.55" />
-          <line x1="42" y1="46" x2="118" y2="46" stroke="#e8fbff" strokeWidth="2" />
-          <circle cx="32" cy="30" r="3" fill="#fff" opacity="0.85" />
-          <circle cx="128" cy="78" r="2.5" fill="#7ce2ff" />
-          <path d="M126 24 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff" />
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#121a28" />
+          <circle cx="60" cy="80" r="42" fill="none" stroke="#1f2d45" strokeWidth="1" />
+          <polygon points="60,40 92,68 60,120 28,68" fill="#3b82f6" />
+          <polygon points="60,40 76,68 60,120 44,68" fill="#60a5fa" />
+          <polygon points="44,68 60,40 76,68" fill="#bfdbfe" />
+          <line x1="28" y1="68" x2="92" y2="68" stroke="#e0f2fe" strokeWidth="1.2" opacity="0.6" />
         </svg>
       );
 
     case 'fruitcascade':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-fc-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#351b54" />
-              <stop offset="100%" stopColor="#12142b" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-fc-${uid})`} />
-          <circle cx="48" cy="44" r="18" fill="#ff3b6b" />
-          <circle cx="42" cy="38" r="5" fill="#ff9fb6" />
-          <circle cx="104" cy="42" r="17" fill="#a855f7" />
-          <circle cx="96" cy="36" r="5" fill="#e9d5ff" />
-          <circle cx="76" cy="74" r="20" fill="#facc15" />
-          <circle cx="69" cy="67" r="5" fill="#fef9c3" />
-          <circle cx="122" cy="82" r="15" fill="#00e701" />
-          <circle cx="117" cy="77" r="4" fill="#bbf7d0" />
-          <circle cx="38" cy="86" r="13" fill="#38bdf8" />
-          <path d="M74 16 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff" />
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#1b1724" />
+          {[
+            { x: 22, y: 38, c: '#292336' },
+            { x: 49, y: 38, c: '#a78bfa' },
+            { x: 76, y: 38, c: '#292336' },
+            { x: 22, y: 65, c: '#f43f5e' },
+            { x: 49, y: 65, c: '#a78bfa' },
+            { x: 76, y: 65, c: '#292336' },
+            { x: 22, y: 92, c: '#a78bfa' },
+            { x: 49, y: 92, c: '#a78bfa' },
+            { x: 76, y: 92, c: '#38bdf8' },
+          ].map((t, i) => (
+            <rect key={i} x={t.x} y={t.y} width="22" height="22" rx="5" fill={t.c} />
+          ))}
         </svg>
       );
 
     case 'blackjack':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-bj-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0e4a38" />
-              <stop offset="100%" stopColor="#071f1b" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-bj-${uid})`} />
-          <g transform="rotate(-14 66 64)">
-            <rect x="40" y="24" width="52" height="74" rx="7" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-            <text x="52" y="45" fill="#0f172a" fontSize="18" fontWeight="800" fontFamily="system-ui">A</text>
-            <text x="66" y="76" textAnchor="middle" fill="#0f172a" fontSize="30">♠</text>
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#111e1a" />
+          <g transform="rotate(-11 46 82)">
+            <rect x="22" y="46" width="48" height="70" rx="6" fill="#182722" stroke="#2c443c" strokeWidth="1.5" />
+            <text x="31" y="64" fill="#e5e7eb" fontSize="14" fontWeight="700" fontFamily="system-ui">A</text>
+            <text x="46" y="92" textAnchor="middle" fill="#e5e7eb" fontSize="26">♠</text>
           </g>
-          <g transform="rotate(11 98 62)">
-            <rect x="72" y="24" width="52" height="74" rx="7" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-            <text x="84" y="45" fill="#e11d48" fontSize="18" fontWeight="800" fontFamily="system-ui">K</text>
-            <text x="98" y="76" textAnchor="middle" fill="#e11d48" fontSize="28">♥</text>
+          <g transform="rotate(9 74 78)">
+            <rect x="50" y="44" width="48" height="70" rx="6" fill="#f4f5f7" />
+            <text x="59" y="62" fill="#e11d48" fontSize="14" fontWeight="700" fontFamily="system-ui">K</text>
+            <text x="74" y="90" textAnchor="middle" fill="#e11d48" fontSize="25">♥</text>
           </g>
         </svg>
       );
 
     case 'roulette':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-rl-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#4a1626" />
-              <stop offset="100%" stopColor="#140b14" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-rl-${uid})`} />
-          <circle cx="80" cy="60" r="46" fill="#2c1d13" stroke="#f5b800" strokeWidth="4" />
-          <circle cx="80" cy="60" r="36" fill="#0f172a" />
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#1e1518" />
+          <circle cx="60" cy="80" r="44" fill="#140f11" stroke="#3c2b31" strokeWidth="2.5" />
           {Array.from({ length: 12 }).map((_, i) => {
             const a1 = (i * Math.PI) / 6;
             const a2 = ((i + 1) * Math.PI) / 6;
-            const x1 = 80 + 36 * Math.cos(a1);
-            const y1 = 60 + 36 * Math.sin(a1);
-            const x2 = 80 + 36 * Math.cos(a2);
-            const y2 = 60 + 36 * Math.sin(a2);
-            const fill = i === 0 ? '#00c853' : i % 2 === 0 ? '#e11d48' : '#1e293b';
-            return <path key={i} d={`M80,60 L${x1},${y1} A36,36 0 0,1 ${x2},${y2} Z`} fill={fill} />;
+            const x1 = 60 + 36 * Math.cos(a1);
+            const y1 = 80 + 36 * Math.sin(a1);
+            const x2 = 60 + 36 * Math.cos(a2);
+            const y2 = 80 + 36 * Math.sin(a2);
+            const fill = i === 0 ? '#10b981' : i % 2 === 0 ? '#be123c' : '#1f232c';
+            return <path key={i} d={`M60,80 L${x1},${y1} A36,36 0 0,1 ${x2},${y2} Z`} fill={fill} />;
           })}
-          <circle cx="80" cy="60" r="14" fill="#d9a126" stroke="#fff3c4" strokeWidth="2" />
-          <circle cx="80" cy="30" r="4.5" fill="#fff" />
+          <circle cx="60" cy="80" r="14" fill="#181416" stroke="#9ca3af" strokeWidth="1.8" />
+          <circle cx="60" cy="50" r="3.6" fill="#ffffff" />
         </svg>
       );
 
     case 'videopoker':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-vp-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#1b3a66" />
-              <stop offset="100%" stopColor="#0a1628" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-vp-${uid})`} />
-          {[-18, -6, 6, 18].map((rot, idx) => (
-            <g key={rot} transform={`rotate(${rot} 80 82)`}>
-              <rect x="61" y="24" width="38" height="58" rx="5" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#161b26" />
+          {[-14, 0, 14].map((rot, idx) => (
+            <g key={rot} transform={`rotate(${rot} 60 100)`}>
+              <rect
+                x="41"
+                y="42"
+                width="38"
+                height="58"
+                rx="5"
+                fill={idx === 2 ? '#f4f5f7' : '#21293a'}
+                stroke={idx === 2 ? '#f4f5f7' : '#334155'}
+                strokeWidth="1.2"
+              />
               <text
-                x="80"
-                y="56"
+                x="60"
+                y="75"
                 textAnchor="middle"
-                fill={idx % 2 === 0 ? '#0f172a' : '#e11d48'}
+                fill={idx === 2 ? '#111827' : '#cbd5e1'}
                 fontSize="18"
                 fontWeight="800"
+                fontFamily="system-ui"
               >
-                {['10', 'J', 'Q', 'A'][idx]}
+                {['Q', 'K', 'A'][idx]}
               </text>
             </g>
           ))}
@@ -191,46 +309,43 @@ export function GameCoverArt({ id, className = 'h-full w-full' }: { id: GameId; 
 
     case 'hilo':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id={`bg-hl-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#1f344d" />
-              <stop offset="100%" stopColor="#0c1524" />
-            </linearGradient>
-          </defs>
-          <rect width="160" height="120" fill={`url(#bg-hl-${uid})`} />
-          <polygon points="36,42 54,66 18,66" fill="#00e701" />
-          <polygon points="124,78 142,54 106,54" fill="#ff4d6d" />
-          <rect x="57" y="22" width="46" height="76" rx="7" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-          <text x="80" y="68" textAnchor="middle" fill="#0f172a" fontSize="28" fontWeight="900" fontFamily="system-ui">7</text>
+        <svg viewBox="0 0 120 160" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="160" fill="#161922" />
+          <polygon points="60,24 72,39 48,39" fill="#10b981" />
+          <polygon points="60,136 72,121 48,121" fill="#f43f5e" />
+          <rect x="36" y="48" width="48" height="64" rx="7" fill="#f4f5f7" />
+          <text x="60" y="90" textAnchor="middle" fill="#111827" fontSize="30" fontWeight="800" fontFamily="system-ui">7</text>
         </svg>
       );
 
     case 'minesweeper':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#182b3a" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#161b24" />
           {[0, 1, 2].map((r) =>
-            [0, 1, 2, 3].map((c) => {
-              const x = 22 + c * 30;
-              const y = 16 + r * 30;
-              const isNum = (r === 0 && c === 0) || (r === 1 && c === 1) || (r === 2 && c === 2);
+            [0, 1, 2].map((c) => {
+              const x = 18 + c * 30;
+              const y = 18 + r * 30;
+              const open = (r === 0 && c === 0) || (r === 1 && c === 1) || (r === 2 && c === 2);
               return (
                 <g key={`${r}-${c}`}>
                   <rect
                     x={x}
                     y={y}
-                    width="25"
-                    height="25"
+                    width="24"
+                    height="24"
                     rx="4"
-                    fill={isNum ? '#0f212e' : '#2f4553'}
-                    stroke={isNum ? '#213743' : '#405969'}
-                    strokeWidth="1.5"
+                    fill={open ? '#0d1016' : '#252c38'}
                   />
-                  {r === 0 && c === 2 && <path d={`M${x + 8} ${y + 20} V${y + 6} L${x + 20} ${y + 10} L${x + 8} ${y + 14}`} fill="#ff4d6d" />}
-                  {r === 1 && c === 1 && <text x={x + 12.5} y={y + 17.5} textAnchor="middle" fill="#38bdf8" fontSize="14" fontWeight="900">2</text>}
-                  {r === 2 && c === 2 && <text x={x + 12.5} y={y + 17.5} textAnchor="middle" fill="#00e701" fontSize="14" fontWeight="900">1</text>}
-                  {r === 1 && c === 3 && <circle cx={x + 12.5} cy={y + 12.5} r="6.5" fill="#e9113c" />}
+                  {r === 0 && c === 2 && (
+                    <path d={`M${x + 8} ${y + 18} V${y + 6} L${x + 19} ${y + 10} L${x + 8} ${y + 14}`} fill="#f43f5e" />
+                  )}
+                  {r === 1 && c === 1 && (
+                    <text x={x + 12} y={y + 16.5} textAnchor="middle" fill="#60a5fa" fontSize="13" fontWeight="800">2</text>
+                  )}
+                  {r === 2 && c === 2 && (
+                    <text x={x + 12} y={y + 16.5} textAnchor="middle" fill="#10b981" fontSize="13" fontWeight="800">1</text>
+                  )}
                 </g>
               );
             }),
@@ -240,47 +355,44 @@ export function GameCoverArt({ id, className = 'h-full w-full' }: { id: GameId; 
 
     case '2048':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#252019" />
-          <rect x="26" y="16" width="48" height="40" rx="6" fill="#3f362c" />
-          <rect x="86" y="16" width="48" height="40" rx="6" fill="#f59e0b" />
-          <rect x="26" y="64" width="48" height="40" rx="6" fill="#ef4444" />
-          <rect x="86" y="64" width="48" height="40" rx="6" fill="#facc15" />
-          <text x="50" y="42" textAnchor="middle" fill="#e2e8f0" fontSize="18" fontWeight="800">8</text>
-          <text x="110" y="42" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="900">64</text>
-          <text x="50" y="90" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="900">512</text>
-          <text x="110" y="90" textAnchor="middle" fill="#0f172a" fontSize="15" fontWeight="900">2048</text>
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#1b1b22" />
+          <rect x="16" y="16" width="40" height="40" rx="6" fill="#2a2b36" />
+          <rect x="64" y="16" width="40" height="40" rx="6" fill="#374151" />
+          <rect x="16" y="64" width="40" height="40" rx="6" fill="#1d4ed8" />
+          <rect x="64" y="64" width="40" height="40" rx="6" fill="#f4f5f7" />
+          <text x="36" y="42" textAnchor="middle" fill="#d1d5db" fontSize="16" fontWeight="700">4</text>
+          <text x="84" y="42" textAnchor="middle" fill="#f4f5f7" fontSize="16" fontWeight="700">16</text>
+          <text x="36" y="90" textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="800">64</text>
+          <text x="84" y="89" textAnchor="middle" fill="#111827" fontSize="12" fontWeight="900">2048</text>
         </svg>
       );
 
     case 'snake':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#0d261d" />
-          <path d="M24 88 H74 V50 H112" stroke="#00e701" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="112" cy="50" r="8" fill="#00e701" />
-          <circle cx="115" cy="48" r="2" fill="#062111" />
-          <circle cx="134" cy="84" r="9" fill="#ff3b5c" />
-          <path d="M134 75 q4 -7 8 -4" stroke="#00e701" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#121e1a" />
+          <path d="M24 84 H62 V46 H86" stroke="#10b981" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <circle cx="88" cy="82" r="7.5" fill="#f43f5e" />
         </svg>
       );
 
     case 'connectfour':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#102542" />
-          <rect x="20" y="16" width="120" height="88" rx="8" fill="#1d4ed8" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#151b28" />
+          <rect x="16" y="22" width="88" height="76" rx="8" fill="#1e293b" />
           {[0, 1, 2].map((r) =>
             [0, 1, 2, 3].map((c) => {
-              const cx = 38 + c * 28;
-              const cy = 34 + r * 26;
+              const cx = 30 + c * 20;
+              const cy = 38 + r * 22;
               const fill =
                 (r === 2 && c === 0) || (r === 1 && c === 1) || (r === 2 && c === 2)
                   ? '#f43f5e'
                   : (r === 2 && c === 1) || (r === 1 && c === 2) || (r === 0 && c === 2)
-                    ? '#facc15'
-                    : '#0c1c36';
-              return <circle key={`${r}-${c}`} cx={cx} cy={cy} r="9.5" fill={fill} />;
+                    ? '#3b82f6'
+                    : '#0f172a';
+              return <circle key={`${r}-${c}`} cx={cx} cy={cy} r="7" fill={fill} />;
             }),
           )}
         </svg>
@@ -288,49 +400,48 @@ export function GameCoverArt({ id, className = 'h-full w-full' }: { id: GameId; 
 
     case 'tictactoe':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#172736" />
-          <line x1="62" y1="18" x2="62" y2="102" stroke="#365066" strokeWidth="4" strokeLinecap="round" />
-          <line x1="98" y1="18" x2="98" y2="102" stroke="#365066" strokeWidth="4" strokeLinecap="round" />
-          <line x1="28" y1="46" x2="132" y2="46" stroke="#365066" strokeWidth="4" strokeLinecap="round" />
-          <line x1="28" y1="74" x2="132" y2="74" stroke="#365066" strokeWidth="4" strokeLinecap="round" />
-          <path d="M38 24 L52 38 M52 24 L38 38" stroke="#00e701" strokeWidth="4.5" strokeLinecap="round" />
-          <path d="M73 53 L87 67 M87 53 L73 67" stroke="#00e701" strokeWidth="4.5" strokeLinecap="round" />
-          <circle cx="115" cy="88" r="8" stroke="#38bdf8" strokeWidth="4.5" fill="none" />
-          <circle cx="80" cy="31" r="8" stroke="#38bdf8" strokeWidth="4.5" fill="none" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#161920" />
+          <line x1="46" y1="20" x2="46" y2="100" stroke="#313745" strokeWidth="3" strokeLinecap="round" />
+          <line x1="74" y1="20" x2="74" y2="100" stroke="#313745" strokeWidth="3" strokeLinecap="round" />
+          <line x1="20" y1="46" x2="100" y2="46" stroke="#313745" strokeWidth="3" strokeLinecap="round" />
+          <line x1="20" y1="74" x2="100" y2="74" stroke="#313745" strokeWidth="3" strokeLinecap="round" />
+          <path d="M26 26 L38 38 M38 26 L26 38" stroke="#3b82f6" strokeWidth="3.8" strokeLinecap="round" />
+          <path d="M54 54 L66 66 M66 54 L54 66" stroke="#3b82f6" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="88" cy="88" r="6.5" stroke="#f4f5f7" strokeWidth="3.4" fill="none" />
+          <circle cx="60" cy="32" r="6.5" stroke="#f4f5f7" strokeWidth="3.4" fill="none" />
         </svg>
       );
 
     case 'memory':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#1f1e3a" />
-          <rect x="28" y="20" width="44" height="80" rx="7" fill="#312e81" stroke="#818cf8" strokeWidth="2.5" />
-          <text x="50" y="69" textAnchor="middle" fill="#c7d2fe" fontSize="30" fontWeight="900">?</text>
-          <rect x="88" y="20" width="44" height="80" rx="7" fill="#0f212e" stroke="#facc15" strokeWidth="2.5" />
-          <path d="M110 42 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1z" fill="#facc15" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#181926" />
+          <rect x="20" y="24" width="36" height="72" rx="6" fill="#232638" />
+          <text x="38" y="68" textAnchor="middle" fill="#9ca3af" fontSize="22" fontWeight="800">?</text>
+          <rect x="64" y="24" width="36" height="72" rx="6" fill="#f4f5f7" />
+          <polygon points="82,46 92,60 82,74 72,60" fill="#2563eb" />
         </svg>
       );
 
     case 'simon':
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#111d29" />
-          <circle cx="80" cy="60" r="46" fill="#0a121a" />
-          <path d="M80 60 L80 18 A42 42 0 0 0 38 60 Z" fill="#00e701" />
-          <path d="M80 60 L122 60 A42 42 0 0 0 80 18 Z" fill="#ef4444" />
-          <path d="M80 60 L38 60 A42 42 0 0 0 80 102 Z" fill="#facc15" />
-          <path d="M80 60 L80 102 A42 42 0 0 0 122 60 Z" fill="#3b82f6" />
-          <circle cx="80" cy="60" r="14" fill="#1a2c38" stroke="#0a121a" strokeWidth="4" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#14161d" />
+          <path d="M60 60 L60 22 A38 38 0 0 0 22 60 Z" fill="#10b981" />
+          <path d="M60 60 L98 60 A38 38 0 0 0 60 22 Z" fill="#f43f5e" />
+          <path d="M60 60 L22 60 A38 38 0 0 0 60 98 Z" fill="#f59e0b" />
+          <path d="M60 60 L60 98 A38 38 0 0 0 98 60 Z" fill="#3b82f6" />
+          <circle cx="60" cy="60" r="14" fill="#14161d" />
         </svg>
       );
 
     case 'reaction':
     default:
       return (
-        <svg viewBox="0 0 160 120" className={className} preserveAspectRatio="xMidYMid slice">
-          <rect width="160" height="120" fill="#0e2c26" />
-          <polygon points="88,12 46,66 78,66 70,108 116,52 84,52" fill="#00e701" stroke="#c8ffd4" strokeWidth="2.5" strokeLinejoin="round" />
+        <svg viewBox="0 0 120 120" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="120" fill="#141b26" />
+          <polygon points="66,22 34,66 58,66 52,98 86,54 62,54" fill="#3b82f6" />
         </svg>
       );
   }
@@ -341,7 +452,7 @@ export function GameCoverArt({ id, className = 'h-full w-full' }: { id: GameId; 
  */
 export function GameThumbIcon({ id, className = 'h-6 w-6' }: { id: GameId; className?: string }) {
   return (
-    <div className={`${className} shrink-0 overflow-hidden rounded border border-[#2f4553]/80 bg-[#0f212e]`}>
+    <div className={`${className} shrink-0 overflow-hidden rounded border border-[#262b36] bg-[#0e1014]`}>
       <GameCoverArt id={id} className="h-full w-full" />
     </div>
   );

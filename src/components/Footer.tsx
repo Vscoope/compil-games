@@ -7,8 +7,8 @@ interface FooterProps {
 
 export function Footer({ onSelectView }: FooterProps) {
   return (
-    <footer className="mt-14 border-t border-[#213743] bg-[#0f212e]">
-      <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 py-6 text-xs text-[#879cb0] sm:flex-row sm:items-center sm:px-6">
+    <footer className="mt-14 border-t border-[#15181e] bg-[#090b0e]">
+      <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 py-6 text-xs text-[#6b7280] sm:flex-row sm:items-center sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-semibold text-white">Compil Play</span>
           <span aria-hidden="true">·</span>
@@ -36,7 +36,7 @@ export function Footer({ onSelectView }: FooterProps) {
             href="https://framecut.compil.me/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-[#00e701] transition-colors hover:text-[#1fff20]"
+            className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-[#60a5fa] transition-colors hover:text-[#93c5fd]"
           >
             <span>FrameCut</span>
             <ArrowUpRight className="h-3 w-3" />

@@ -122,12 +122,12 @@ export function TowersOriginalGame({
     <>
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-          <span className="font-mono tabular-nums text-[#b1bad3]">
+          <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+          <span className="font-mono tabular-nums text-[#9ca3af]">
             {formatMoney(active ? Math.max(0, balance - activeBet) : balance)}
           </span>
         </div>
-        <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553]">
+        <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36]">
           <input
             type="number"
             min={10}
@@ -142,7 +142,7 @@ export function TowersOriginalGame({
             type="button"
             disabled={active}
             onClick={() => setScaled(0.5)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
           >
             ½
           </button>
@@ -150,7 +150,7 @@ export function TowersOriginalGame({
             type="button"
             disabled={active}
             onClick={() => setScaled(2)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
           >
             2×
           </button>
@@ -158,8 +158,8 @@ export function TowersOriginalGame({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-[#b1bad3]">Difficulty</label>
-        <div className="grid grid-cols-3 gap-1 rounded bg-[#0f212e] p-1">
+        <label className="mb-1.5 block text-xs font-medium text-[#9ca3af]">Difficulty</label>
+        <div className="grid grid-cols-3 gap-1 rounded bg-[#090b0e] p-1">
           {(['easy', 'medium', 'hard'] as TowerDiff[]).map((d) => (
             <button
               key={d}
@@ -171,7 +171,7 @@ export function TowersOriginalGame({
                 setPickedCols([]);
               }}
               className={`rounded py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 ${
-                diff === d ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+                diff === d ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
               }`}
             >
               {DIFF_CONFIG[d].label}
@@ -184,7 +184,7 @@ export function TowersOriginalGame({
         <button
           type="button"
           onClick={onResetBankroll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           New Life ($10,000)
         </button>
@@ -193,7 +193,7 @@ export function TowersOriginalGame({
           type="button"
           disabled={currentFloor === 0}
           onClick={cashOut}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20] disabled:opacity-45"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6] disabled:opacity-45"
         >
           Cashout {currentFloor > 0 ? `${formatMoney(cashoutAmt)} (${currentMult.toFixed(2)}×)` : ''}
         </button>
@@ -201,23 +201,23 @@ export function TowersOriginalGame({
         <button
           type="button"
           onClick={startRun}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           Bet
         </button>
       )}
 
       {ended && !active && (
-        <div className="mt-auto rounded bg-[#0f212e] p-3 text-xs">
+        <div className="mt-auto rounded bg-[#090b0e] p-3 text-xs">
           <div className="flex justify-between">
-            <span className="text-[#879cb0]">Result</span>
-            <span className={`font-mono font-bold tabular-nums ${ended.won ? 'text-[#00e701]' : 'text-[#ed4163]'}`}>
+            <span className="text-[#6b7280]">Result</span>
+            <span className={`font-mono font-bold tabular-nums ${ended.won ? 'text-[#34d399]' : 'text-[#ed4163]'}`}>
               {ended.won ? `${ended.mult.toFixed(2)}×` : 'Hit Trap'}
             </span>
           </div>
           <div className="mt-1 flex justify-between">
-            <span className="text-[#879cb0]">Profit</span>
-            <span className={`font-mono font-bold tabular-nums ${ended.delta >= 0 ? 'text-[#00e701]' : 'text-[#ed4163]'}`}>
+            <span className="text-[#6b7280]">Profit</span>
+            <span className={`font-mono font-bold tabular-nums ${ended.delta >= 0 ? 'text-[#34d399]' : 'text-[#ed4163]'}`}>
               {formatSignedMoney(ended.delta)}
             </span>
           </div>
@@ -236,7 +236,7 @@ export function TowersOriginalGame({
       muted={muted}
       onToggleMute={onToggleMute}
     >
-      <div className="w-full max-w-[460px] space-y-2 rounded-lg border border-[#2f4553] bg-[#1a2c38] p-3 sm:p-4">
+      <div className="w-full max-w-[460px] space-y-2 rounded-lg border border-[#262b36] bg-[#0e1014] p-3 sm:p-4">
         {Array.from({ length: FLOORS }, (_, idx) => FLOORS - 1 - idx).map((floorIdx) => {
           const isCurrent = active && floorIdx === currentFloor;
           const isPicked = pickedCols[floorIdx] !== undefined;
@@ -246,7 +246,7 @@ export function TowersOriginalGame({
             <div key={floorIdx} className="flex items-center gap-2.5">
               <div
                 className={`w-14 shrink-0 text-right font-mono text-[11px] font-semibold tabular-nums ${
-                  isCurrent ? 'text-[#00e701]' : isPicked ? 'text-white' : 'text-[#879cb0]'
+                  isCurrent ? 'text-[#34d399]' : isPicked ? 'text-white' : 'text-[#6b7280]'
                 }`}
               >
                 {floorMult.toFixed(2)}×
@@ -271,12 +271,12 @@ export function TowersOriginalGame({
                         pickedHere && isTrap
                           ? 'border-[#8f0a25] bg-[#e9113c]/30 text-[#ff5a7a]'
                           : pickedHere
-                            ? 'border-[#009901] bg-[#0a3019] text-[#00e701]'
+                            ? 'border-[#059669] bg-[#0e2620] text-[#34d399]'
                             : revealEnd && isTrap
-                              ? 'border-[#1d2d39] bg-[#0f212e] text-[#ed4163]/65'
+                              ? 'border-[#1c2028] bg-[#090b0e] text-[#ed4163]/65'
                               : isCurrent
-                                ? 'border-[#1f394a] bg-[#2f4553] hover:bg-[#3d5768]'
-                                : 'border-[#172834] bg-[#213743]/70'
+                                ? 'border-[#1e232c] bg-[#262b36] hover:bg-[#343b49]'
+                                : 'border-[#13161c] bg-[#15181e]/70'
                       } disabled:cursor-default`}
                     >
                       {pickedHere && isTrap ? (

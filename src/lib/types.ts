@@ -76,6 +76,9 @@ export interface BankrollState {
   startingBalance: number;
   peakBalance: number;
   roundsPlayed: number;
+  totalRoundsPlayed: number;
+  dailyTopUpDate: string;
+  dailyTopUpUsed: number;
   biggestWin: number;
   history: BankrollEntry[];
   lives: LifeRecord[];

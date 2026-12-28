@@ -10,6 +10,9 @@ export function createEmptyBankroll(
   startingBalance = STARTING_BANKROLL,
   lifeNumber = 1,
   lives: LifeRecord[] = [],
+  totalRoundsPlayed = 0,
+  dailyTopUpDate = '',
+  dailyTopUpUsed = 0,
 ): BankrollState {
   const safeStart = Math.max(100, Math.round(startingBalance));
   return {
@@ -19,6 +22,9 @@ export function createEmptyBankroll(
     startingBalance: safeStart,
     peakBalance: safeStart,
     roundsPlayed: 0,
+    totalRoundsPlayed: Math.max(0, Math.floor(totalRoundsPlayed)),
+    dailyTopUpDate,
+    dailyTopUpUsed: Math.max(0, Math.floor(dailyTopUpUsed)),
     biggestWin: 0,
     history: [] as BankrollEntry[],
     lives,
@@ -54,8 +60,21 @@ export function archiveCurrentLife(
       ].slice(0, 50)
     : current.lives;
 
+  const archivedRounds = nextLives.reduce((sum, l) => sum + (l.roundsPlayed || 0), 0);
+  const keptTotalRounds = Math.max(
+    current.totalRoundsPlayed || 0,
+    archivedRounds,
+    current.roundsPlayed + current.lives.reduce((sum, l) => sum + (l.roundsPlayed || 0), 0),
+  );
   const nextLifeNumber = shouldArchive ? current.lifeNumber + 1 : current.lifeNumber;
-  return createEmptyBankroll(nextStartingBalance, nextLifeNumber, nextLives);
+  return createEmptyBankroll(
+    nextStartingBalance,
+    nextLifeNumber,
+    nextLives,
+    keptTotalRounds,
+    current.dailyTopUpDate || '',
+    current.dailyTopUpUsed || 0,
+  );
 }
 
 export function createEmptyRecords(): GameRecords {
@@ -256,6 +275,12 @@ export function loadRecords(): GameRecords {
         startingBalance,
         peakBalance: Math.max(balance, startingBalance, num(br.peakBalance, startingBalance)),
         roundsPlayed: num(br.roundsPlayed),
+        totalRoundsPlayed: Math.max(
+          num(br.totalRoundsPlayed),
+          num(br.roundsPlayed) + lives.reduce((sum, l) => sum + num(l.roundsPlayed), 0),
+        ),
+        dailyTopUpDate: typeof br.dailyTopUpDate === 'string' ? br.dailyTopUpDate : '',
+        dailyTopUpUsed: num(br.dailyTopUpUsed),
         biggestWin: num(br.biggestWin),
         history,
         lives,

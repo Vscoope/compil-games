@@ -99,10 +99,10 @@ export function LimboOriginalGame({
     <>
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-          <span className="font-mono tabular-nums text-[#b1bad3]">{formatMoney(balance)}</span>
+          <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+          <span className="font-mono tabular-nums text-[#9ca3af]">{formatMoney(balance)}</span>
         </div>
-        <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553]">
+        <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36]">
           <input
             type="number"
             min={10}
@@ -115,14 +115,14 @@ export function LimboOriginalGame({
           <button
             type="button"
             onClick={() => setScaled(0.5)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             ½
           </button>
           <button
             type="button"
             onClick={() => setScaled(2)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             2×
           </button>
@@ -130,8 +130,8 @@ export function LimboOriginalGame({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-[#b1bad3]">Profit on Win</label>
-        <div className="rounded border border-[#2f4553] bg-[#0f212e] px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[#00e701]">
+        <label className="mb-1.5 block text-xs font-medium text-[#9ca3af]">Profit on Win</label>
+        <div className="rounded border border-[#262b36] bg-[#090b0e] px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[#34d399]">
           {formatSignedMoney(profitOnWin)}
         </div>
       </div>
@@ -140,7 +140,7 @@ export function LimboOriginalGame({
         <button
           type="button"
           onClick={onResetBankroll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           New Life ($10,000)
         </button>
@@ -149,7 +149,7 @@ export function LimboOriginalGame({
           type="button"
           disabled={busy}
           onClick={playRound}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] transition-colors hover:bg-[#1fff20] active:scale-[0.99] disabled:opacity-45"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] transition-colors hover:bg-[#3b82f6] active:scale-[0.99] disabled:opacity-45"
         >
           Bet
         </button>
@@ -175,7 +175,7 @@ export function LimboOriginalGame({
             <span
               key={h.id}
               className={`rounded-full px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
-                h.won ? 'bg-[#00e701] text-[#013e01]' : 'bg-[#213743] text-[#d5dceb]'
+                h.won ? 'bg-[#2563eb] text-[#ffffff]' : 'bg-[#15181e] text-[#e2e5ea]'
               }`}
             >
               {h.mult.toFixed(2)}×
@@ -187,7 +187,7 @@ export function LimboOriginalGame({
           <div
             className={`font-mono text-6xl font-bold tabular-nums transition-colors sm:text-8xl ${
               resultState === 'win'
-                ? 'text-[#00e701]'
+                ? 'text-[#34d399]'
                 : resultState === 'loss'
                   ? 'text-[#ed4163]'
                   : 'text-white'
@@ -196,7 +196,7 @@ export function LimboOriginalGame({
             {displayMult.toFixed(2)}×
           </div>
           {resultState !== 'idle' && (
-            <div className={`mt-2 text-sm font-semibold ${resultState === 'win' ? 'text-[#00e701]' : 'text-[#ed4163]'}`}>
+            <div className={`mt-2 text-sm font-semibold ${resultState === 'win' ? 'text-[#34d399]' : 'text-[#ed4163]'}`}>
               {resultState === 'win'
                 ? `Hit ${formatSignedMoney(resultMeta.delta)}`
                 : `Missed ${resultMeta.target.toFixed(2)}× target`}
@@ -204,9 +204,9 @@ export function LimboOriginalGame({
           )}
         </div>
 
-        <div className="grid gap-3 rounded-lg border border-[#2f4553] bg-[#213743] p-4 sm:grid-cols-2">
+        <div className="grid gap-3 rounded-lg border border-[#262b36] bg-[#15181e] p-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="limbo-target" className="mb-1 block text-xs font-medium text-[#b1bad3]">
+            <label htmlFor="limbo-target" className="mb-1 block text-xs font-medium text-[#9ca3af]">
               Target Multiplier
             </label>
             <input
@@ -217,12 +217,12 @@ export function LimboOriginalGame({
               step={0.1}
               value={targetInput}
               onChange={(e) => setTargetInput(e.target.value)}
-              className="w-full rounded bg-[#0f212e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white focus:outline-none focus:ring-1 focus:ring-[#557086]"
+              className="w-full rounded bg-[#090b0e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white focus:outline-none focus:ring-1 focus:ring-[#475569]"
             />
           </div>
           <div>
-            <div className="mb-1 text-xs font-medium text-[#b1bad3]">Win Chance</div>
-            <div className="rounded bg-[#0f212e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
+            <div className="mb-1 text-xs font-medium text-[#9ca3af]">Win Chance</div>
+            <div className="rounded bg-[#090b0e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
               {winChance.toFixed(4)}%
             </div>
           </div>

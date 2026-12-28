@@ -63,10 +63,10 @@ export function DiceOriginalGame({
     <>
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-          <span className="font-mono tabular-nums text-[#b1bad3]">{formatMoney(balance)}</span>
+          <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+          <span className="font-mono tabular-nums text-[#9ca3af]">{formatMoney(balance)}</span>
         </div>
-        <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553]">
+        <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36]">
           <input
             type="number"
             min={10}
@@ -79,14 +79,14 @@ export function DiceOriginalGame({
           <button
             type="button"
             onClick={() => setScaled(0.5)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             ½
           </button>
           <button
             type="button"
             onClick={() => setScaled(2)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             2×
           </button>
@@ -94,8 +94,8 @@ export function DiceOriginalGame({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-[#b1bad3]">Profit on Win</label>
-        <div className="rounded border border-[#2f4553] bg-[#0f212e] px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[#00e701]">
+        <label className="mb-1.5 block text-xs font-medium text-[#9ca3af]">Profit on Win</label>
+        <div className="rounded border border-[#262b36] bg-[#090b0e] px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[#34d399]">
           {formatSignedMoney(profitOnWin)}
         </div>
       </div>
@@ -104,7 +104,7 @@ export function DiceOriginalGame({
         <button
           type="button"
           onClick={onResetBankroll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           New Life ($10,000)
         </button>
@@ -113,7 +113,7 @@ export function DiceOriginalGame({
           type="button"
           disabled={rolling}
           onClick={roll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] transition-colors hover:bg-[#1fff20] active:scale-[0.99] disabled:opacity-45"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] transition-colors hover:bg-[#3b82f6] active:scale-[0.99] disabled:opacity-45"
         >
           Roll Dice
         </button>
@@ -138,7 +138,7 @@ export function DiceOriginalGame({
             <span
               key={h.id}
               className={`rounded-full px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
-                h.won ? 'bg-[#00e701] text-[#013e01]' : 'bg-[#213743] text-[#d5dceb]'
+                h.won ? 'bg-[#2563eb] text-[#ffffff]' : 'bg-[#15181e] text-[#e2e5ea]'
               }`}
             >
               {h.value.toFixed(2)}
@@ -157,8 +157,8 @@ export function DiceOriginalGame({
               <div
                 className={`rounded-md px-2.5 py-1 font-mono text-sm font-bold tabular-nums shadow-lg ring-2 ${
                   lastRoll.won
-                    ? 'bg-[#0f212e] text-[#00e701] ring-[#00e701]'
-                    : 'bg-[#0f212e] text-[#ed4163] ring-[#ed4163]'
+                    ? 'bg-[#090b0e] text-[#34d399] ring-[#10b981]'
+                    : 'bg-[#090b0e] text-[#ed4163] ring-[#ed4163]'
                 }`}
               >
                 {lastRoll.value.toFixed(2)}
@@ -166,10 +166,10 @@ export function DiceOriginalGame({
             </div>
           )}
 
-          <div className="relative rounded-full bg-[#2f4553] p-2.5 shadow-inner">
+          <div className="relative rounded-full bg-[#262b36] p-2.5 shadow-inner">
             <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#e9113c]">
               <div
-                className="h-full bg-[#00e701]"
+                className="h-full bg-[#2563eb]"
                 style={
                   mode === 'under'
                     ? { width: `${target}%` }
@@ -188,12 +188,12 @@ export function DiceOriginalGame({
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
             <div
-              className="pointer-events-none absolute top-1/2 h-6 w-5 -translate-x-1/2 -translate-y-1/2 rounded bg-[#4391e7] shadow-md ring-2 ring-white"
+              className="pointer-events-none absolute top-1/2 h-6 w-5 -translate-x-1/2 -translate-y-1/2 rounded bg-[#2563eb] shadow-md ring-2 ring-white"
               style={{ left: `${target}%` }}
             />
           </div>
 
-          <div className="mt-2.5 flex justify-between font-mono text-xs tabular-nums text-[#b1bad3]">
+          <div className="mt-2.5 flex justify-between font-mono text-xs tabular-nums text-[#9ca3af]">
             <span>0</span>
             <span>25</span>
             <span>50</span>
@@ -203,31 +203,31 @@ export function DiceOriginalGame({
         </div>
 
         {/* Linked Multiplier / Roll Over-Under / Win Chance Readouts */}
-        <div className="grid gap-3 rounded-lg border border-[#2f4553] bg-[#213743] p-4 sm:grid-cols-3">
+        <div className="grid gap-3 rounded-lg border border-[#262b36] bg-[#15181e] p-4 sm:grid-cols-3">
           <div>
-            <div className="mb-1 text-xs font-medium text-[#b1bad3]">Multiplier</div>
-            <div className="rounded bg-[#0f212e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
+            <div className="mb-1 text-xs font-medium text-[#9ca3af]">Multiplier</div>
+            <div className="rounded bg-[#090b0e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
               {multiplier.toFixed(4)}×
             </div>
           </div>
 
           <div>
-            <div className="mb-1 text-xs font-medium text-[#b1bad3]">
+            <div className="mb-1 text-xs font-medium text-[#9ca3af]">
               {mode === 'over' ? 'Roll Over' : 'Roll Under'}
             </div>
             <button
               type="button"
               onClick={() => setMode((m) => (m === 'over' ? 'under' : 'over'))}
-              className="flex w-full items-center justify-between rounded bg-[#0f212e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white hover:bg-[#162a3a]"
+              className="flex w-full items-center justify-between rounded bg-[#090b0e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white hover:bg-[#161a21]"
             >
               <span>{target.toFixed(2)}</span>
-              <ArrowLeftRight className="h-4 w-4 text-[#00e701]" />
+              <ArrowLeftRight className="h-4 w-4 text-[#34d399]" />
             </button>
           </div>
 
           <div>
-            <div className="mb-1 text-xs font-medium text-[#b1bad3]">Win Chance</div>
-            <div className="rounded bg-[#0f212e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
+            <div className="mb-1 text-xs font-medium text-[#9ca3af]">Win Chance</div>
+            <div className="rounded bg-[#090b0e] px-3 py-2 font-mono text-sm font-bold tabular-nums text-white">
               {clampedChance.toFixed(2)}%
             </div>
           </div>

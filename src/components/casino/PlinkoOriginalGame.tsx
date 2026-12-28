@@ -131,7 +131,7 @@ export function PlinkoOriginalGame({
       progress: 0,
       bet: wager,
       mult,
-      color: mult >= 10 ? '#00e701' : '#ffc800',
+      color: mult >= 10 ? '#2563eb' : '#ffc800',
     });
     scheduleFrameRef.current();
   }, [balance, betAmount, consumeNonce, instant]);
@@ -219,7 +219,7 @@ export function PlinkoOriginalGame({
         ctx.fillStyle = ball.color;
         ctx.fill();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#0f212e';
+        ctx.strokeStyle = '#090b0e';
         ctx.stroke();
 
         remaining.push(ball);
@@ -258,7 +258,7 @@ export function PlinkoOriginalGame({
           ctx.stroke();
         }
 
-        ctx.fillStyle = '#0f212e';
+        ctx.fillStyle = '#090b0e';
         ctx.font = `700 ${curRows === 16 ? 9 : 11}px "JetBrains Mono", monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -300,12 +300,12 @@ export function PlinkoOriginalGame({
     <>
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-          <span className="font-mono tabular-nums text-[#b1bad3]">
+          <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+          <span className="font-mono tabular-nums text-[#9ca3af]">
             {formatMoney(Math.max(0, balance - inFlightTotal))}
           </span>
         </div>
-        <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553]">
+        <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36]">
           <input
             type="number"
             min={10}
@@ -318,14 +318,14 @@ export function PlinkoOriginalGame({
           <button
             type="button"
             onClick={() => setScaled(0.5)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             ½
           </button>
           <button
             type="button"
             onClick={() => setScaled(2)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553]"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36]"
           >
             2×
           </button>
@@ -333,15 +333,15 @@ export function PlinkoOriginalGame({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-[#b1bad3]">Risk</label>
-        <div className="grid grid-cols-3 gap-1 rounded bg-[#0f212e] p-1">
+        <label className="mb-1.5 block text-xs font-medium text-[#9ca3af]">Risk</label>
+        <div className="grid grid-cols-3 gap-1 rounded bg-[#090b0e] p-1">
           {(['low', 'medium', 'high'] as RiskLevel[]).map((lvl) => (
             <button
               key={lvl}
               type="button"
               onClick={() => setRisk(lvl)}
               className={`rounded py-1.5 text-xs font-semibold capitalize transition-colors ${
-                risk === lvl ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+                risk === lvl ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
               }`}
             >
               {lvl}
@@ -351,8 +351,8 @@ export function PlinkoOriginalGame({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-[#b1bad3]">Rows</label>
-        <div className="grid grid-cols-3 gap-1 rounded bg-[#0f212e] p-1">
+        <label className="mb-1.5 block text-xs font-medium text-[#9ca3af]">Rows</label>
+        <div className="grid grid-cols-3 gap-1 rounded bg-[#090b0e] p-1">
           {([8, 12, 16] as RowCount[]).map((cnt) => (
             <button
               key={cnt}
@@ -360,7 +360,7 @@ export function PlinkoOriginalGame({
               disabled={inFlightTotal > 0}
               onClick={() => setRows(cnt)}
               className={`rounded py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors disabled:opacity-40 ${
-                rows === cnt ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+                rows === cnt ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
               }`}
             >
               {cnt}
@@ -373,7 +373,7 @@ export function PlinkoOriginalGame({
         <button
           type="button"
           onClick={onResetBankroll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           New Life ($10,000)
         </button>
@@ -382,14 +382,14 @@ export function PlinkoOriginalGame({
           type="button"
           disabled={balance - inFlightTotal < betAmount}
           onClick={dropBall}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] transition-colors hover:bg-[#1fff20] active:scale-[0.99] disabled:opacity-45"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] transition-colors hover:bg-[#3b82f6] active:scale-[0.99] disabled:opacity-45"
         >
           Drop Ball
         </button>
       )}
 
-      <div className="mt-auto space-y-1.5 rounded bg-[#0f212e] p-3 text-xs">
-        <div className="flex justify-between text-[#879cb0]">
+      <div className="mt-auto space-y-1.5 rounded bg-[#090b0e] p-3 text-xs">
+        <div className="flex justify-between text-[#6b7280]">
           <span>Max Bucket</span>
           <span className="font-mono font-bold text-amber-300">{Math.max(...buckets)}×</span>
         </div>
@@ -402,8 +402,8 @@ export function PlinkoOriginalGame({
                   h.mult >= 10
                     ? 'bg-[#e9113c]/30 text-[#ff6b86]'
                     : h.mult >= 1
-                      ? 'bg-[#00e701]/20 text-[#00e701]'
-                      : 'bg-[#213743] text-[#b1bad3]'
+                      ? 'bg-[#2563eb]/20 text-[#34d399]'
+                      : 'bg-[#15181e] text-[#9ca3af]'
                 }`}
                 title={formatSignedMoney(h.profit)}
               >

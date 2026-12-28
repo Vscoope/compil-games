@@ -135,10 +135,10 @@ export function MinesOriginalGame({
     <>
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Bet Amount</span>
-          <span className="font-mono tabular-nums text-[#b1bad3]">{formatMoney(shownBalance)}</span>
+          <span className="font-medium text-[#9ca3af]">Bet Amount</span>
+          <span className="font-mono tabular-nums text-[#9ca3af]">{formatMoney(shownBalance)}</span>
         </div>
-        <div className="flex items-stretch overflow-hidden rounded bg-[#0f212e] ring-1 ring-[#2f4553]">
+        <div className="flex items-stretch overflow-hidden rounded bg-[#090b0e] ring-1 ring-[#262b36]">
           <input
             type="number"
             min={10}
@@ -153,7 +153,7 @@ export function MinesOriginalGame({
             type="button"
             disabled={active}
             onClick={() => setScaled(0.5)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
           >
             ½
           </button>
@@ -161,7 +161,7 @@ export function MinesOriginalGame({
             type="button"
             disabled={active}
             onClick={() => setScaled(2)}
-            className="border-l border-[#2f4553] bg-[#213743] px-3 text-xs font-semibold text-[#d5dceb] hover:bg-[#2f4553] disabled:opacity-40"
+            className="border-l border-[#262b36] bg-[#15181e] px-3 text-xs font-semibold text-[#e2e5ea] hover:bg-[#262b36] disabled:opacity-40"
           >
             2×
           </button>
@@ -170,14 +170,14 @@ export function MinesOriginalGame({
 
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#b1bad3]">Mines</span>
+          <span className="font-medium text-[#9ca3af]">Mines</span>
           <span className="font-mono tabular-nums text-white">{mineCount}</span>
         </div>
         <select
           disabled={active}
           value={mineCount}
           onChange={(e) => setMineCount(Number(e.target.value))}
-          className="w-full rounded border border-[#2f4553] bg-[#0f212e] px-3 py-2 text-sm font-semibold text-white focus:outline-none disabled:opacity-60"
+          className="w-full rounded border border-[#262b36] bg-[#090b0e] px-3 py-2 text-sm font-semibold text-white focus:outline-none disabled:opacity-60"
         >
           {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>
@@ -189,15 +189,15 @@ export function MinesOriginalGame({
 
       {active && (
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded bg-[#0f212e] p-2.5">
-            <div className="text-[11px] text-[#879cb0]">Gems</div>
+          <div className="rounded bg-[#090b0e] p-2.5">
+            <div className="text-[11px] text-[#6b7280]">Gems</div>
             <div className="font-mono text-sm font-bold tabular-nums text-white">
               {revealed.size} / {TOTAL_TILES - mineCount}
             </div>
           </div>
-          <div className="rounded bg-[#0f212e] p-2.5">
-            <div className="text-[11px] text-[#879cb0]">Next Mult</div>
-            <div className="font-mono text-sm font-bold tabular-nums text-[#00e701]">
+          <div className="rounded bg-[#090b0e] p-2.5">
+            <div className="text-[11px] text-[#6b7280]">Next Mult</div>
+            <div className="font-mono text-sm font-bold tabular-nums text-[#34d399]">
               {nextMult.toFixed(2)}×
             </div>
           </div>
@@ -208,7 +208,7 @@ export function MinesOriginalGame({
         <button
           type="button"
           onClick={onResetBankroll}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           New Life ($10,000)
         </button>
@@ -218,14 +218,14 @@ export function MinesOriginalGame({
             type="button"
             disabled={revealed.size === 0}
             onClick={cashOut}
-            className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20] disabled:opacity-45"
+            className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6] disabled:opacity-45"
           >
             Cashout {revealed.size > 0 ? `${formatMoney(currentPayout)} (${currentMult.toFixed(2)}×)` : ''}
           </button>
           <button
             type="button"
             onClick={pickRandomTile}
-            className="flex w-full items-center justify-center gap-2 rounded border border-[#2f4553] bg-[#1a2c38] py-2.5 text-xs font-semibold text-white hover:bg-[#2f4553]"
+            className="flex w-full items-center justify-center gap-2 rounded border border-[#262b36] bg-[#0e1014] py-2.5 text-xs font-semibold text-white hover:bg-[#262b36]"
           >
             <Shuffle className="h-3.5 w-3.5" />
             <span>Pick Random Tile</span>
@@ -235,23 +235,23 @@ export function MinesOriginalGame({
         <button
           type="button"
           onClick={startGame}
-          className="w-full rounded bg-[#00e701] py-3.5 text-sm font-bold text-[#013e01] hover:bg-[#1fff20]"
+          className="w-full rounded bg-[#2563eb] py-3.5 text-sm font-bold text-[#ffffff] hover:bg-[#3b82f6]"
         >
           Bet
         </button>
       )}
 
       {roundResult && !active && (
-        <div className="mt-auto rounded bg-[#0f212e] p-3 text-xs">
+        <div className="mt-auto rounded bg-[#090b0e] p-3 text-xs">
           <div className="flex justify-between">
-            <span className="text-[#879cb0]">Last Result</span>
-            <span className={`font-mono font-bold tabular-nums ${roundResult.won ? 'text-[#00e701]' : 'text-[#ed4163]'}`}>
+            <span className="text-[#6b7280]">Last Result</span>
+            <span className={`font-mono font-bold tabular-nums ${roundResult.won ? 'text-[#34d399]' : 'text-[#ed4163]'}`}>
               {roundResult.won ? `${roundResult.mult.toFixed(2)}×` : 'Busted'}
             </span>
           </div>
           <div className="mt-1 flex justify-between">
-            <span className="text-[#879cb0]">Profit</span>
-            <span className={`font-mono font-bold tabular-nums ${roundResult.delta >= 0 ? 'text-[#00e701]' : 'text-[#ed4163]'}`}>
+            <span className="text-[#6b7280]">Profit</span>
+            <span className={`font-mono font-bold tabular-nums ${roundResult.delta >= 0 ? 'text-[#34d399]' : 'text-[#ed4163]'}`}>
               {formatSignedMoney(roundResult.delta)}
             </span>
           </div>
@@ -288,12 +288,12 @@ export function MinesOriginalGame({
                   isBoom
                     ? 'border-[#8f0a25] bg-[#e9113c]/25 text-[#ff5a7a]'
                     : isRevealed
-                      ? 'border-[#009901] bg-[#072914] text-[#00e701] animate-tile-pop'
+                      ? 'border-[#059669] bg-[#0e2620] text-[#34d399] animate-tile-pop'
                       : showEnd && isMine
-                        ? 'border-[#1d2d39] bg-[#16232e] text-[#ed4163]/80 opacity-85'
+                        ? 'border-[#1c2028] bg-[#12151a] text-[#ed4163]/80 opacity-85'
                         : showEnd
-                          ? 'border-[#1d2d39] bg-[#16232e] text-[#00e701]/45 opacity-60'
-                          : 'border-[#1f3441] bg-[#2f4553] hover:-translate-y-0.5 hover:bg-[#3d5768] active:translate-y-0'
+                          ? 'border-[#1c2028] bg-[#12151a] text-[#34d399]/45 opacity-60'
+                          : 'border-[#1d222b] bg-[#262b36] hover:-translate-y-0.5 hover:bg-[#343b49] active:translate-y-0'
                 } disabled:cursor-default`}
               >
                 {isRevealed ? (
@@ -309,8 +309,8 @@ export function MinesOriginalGame({
         {/* Clean End-of-Round Multiplier Overlay */}
         {roundResult && roundResult.won && !active && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="animate-win-pop rounded-xl border-2 border-[#00e701] bg-[#0f212e]/95 px-6 py-4 text-center shadow-2xl">
-              <div className="font-mono text-3xl font-bold text-[#00e701]">
+            <div className="animate-win-pop rounded-xl border-2 border-[#2563eb] bg-[#090b0e]/95 px-6 py-4 text-center shadow-2xl">
+              <div className="font-mono text-3xl font-bold text-[#34d399]">
                 {roundResult.mult.toFixed(2)}×
               </div>
               <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-white">

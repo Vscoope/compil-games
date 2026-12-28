@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type {
   GameId,
@@ -22,6 +22,7 @@ import {
   saveRecords,
   STARTING_BANKROLL,
 } from './lib/storage';
+import { getLocalDateKey, getVipStatus } from './lib/vip';
 import { playSound, setSoundMuted } from './lib/sound';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -107,10 +108,10 @@ function GameLoadingFallback() {
     <div
       role="status"
       aria-label="Loading game"
-      className="flex min-h-[420px] items-center justify-center rounded-lg border border-[#2f4553] bg-[#0f212e]"
+      className="flex min-h-[420px] items-center justify-center rounded-lg border border-[#262b36] bg-[#090b0e]"
     >
-      <div className="flex flex-col items-center gap-3 text-xs font-medium text-[#879cb0]">
-        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#2f4553] border-t-[#00e701]" />
+      <div className="flex flex-col items-center gap-3 text-xs font-medium text-[#6b7280]">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#262b36] border-t-[#2563eb]" />
         <span>Loading game…</span>
       </div>
     </div>
@@ -136,20 +137,20 @@ class GameErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-lg border border-[#2f4553] bg-[#0f212e] p-6 text-center">
+        <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-lg border border-[#262b36] bg-[#090b0e] p-6 text-center">
           <p className="text-sm font-semibold text-white">Couldn’t load this view.</p>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false })}
-              className="rounded bg-[#00e701] px-4 py-2 text-xs font-bold text-[#013e01] hover:bg-[#1fff20]"
+              className="rounded bg-[#2563eb] px-4 py-2 text-xs font-bold text-[#ffffff] hover:bg-[#3b82f6]"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={this.props.onGoHome}
-              className="rounded bg-[#213743] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2f4553]"
+              className="rounded bg-[#15181e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#262b36]"
             >
               Back to Lobby
             </button>
@@ -290,6 +291,7 @@ export default function App() {
             balance: nextBalance,
             peakBalance: Math.max(prev.bankroll.peakBalance, nextBalance),
             roundsPlayed: prev.bankroll.roundsPlayed + 1,
+            totalRoundsPlayed: (prev.bankroll.totalRoundsPlayed || 0) + 1,
             biggestWin: Math.max(prev.bankroll.biggestWin, Math.round(delta)),
             history: [entry, ...prev.bankroll.history].slice(0, 12),
           },
@@ -298,6 +300,50 @@ export default function App() {
     },
     [updateRecords],
   );
+
+  const handleClaimTopUp = useCallback(
+    (requestedAmount: number) => {
+      const seq = nextEntrySeqRef.current++;
+      let shouldPlay = false;
+      updateRecords((prev) => {
+        const status = getVipStatus(prev.bankroll);
+        const amount = Math.max(0, Math.min(Math.round(requestedAmount), status.remainingToday));
+        if (amount <= 0) return prev;
+        shouldPlay = true;
+        const today = getLocalDateKey();
+        const nextUsed = status.usedToday + amount;
+        const nextBalance = prev.bankroll.balance + amount;
+        const nextStart = prev.bankroll.startingBalance + amount;
+        const entry = {
+          id: Date.now() * 1000 + (seq % 1000),
+          game: 'VIP Top-Up',
+          wager: 0,
+          delta: amount,
+          balanceAfter: nextBalance,
+          note: `${status.tier.name} daily refill`,
+          timestamp: Date.now(),
+        };
+        return {
+          ...prev,
+          bankroll: {
+            ...prev.bankroll,
+            balance: nextBalance,
+            startingBalance: nextStart,
+            peakBalance: Math.max(prev.bankroll.peakBalance, nextBalance),
+            dailyTopUpDate: today,
+            dailyTopUpUsed: nextUsed,
+            history: [entry, ...prev.bankroll.history].slice(0, 12),
+          },
+        };
+      });
+      if (shouldPlay || getVipStatus(records.bankroll).remainingToday > 0) {
+        playSound('cashout');
+      }
+    },
+    [records.bankroll, updateRecords],
+  );
+
+  const vipStatus = useMemo(() => getVipStatus(records.bankroll), [records.bankroll]);
 
   const handleStartNewLife = useCallback(
     (startingAmount: number = STARTING_BANKROLL) => {
@@ -477,7 +523,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#1a2c38] text-[#f2f5f9]">
+    <div className="flex min-h-screen bg-[#0e1014] text-[#f4f5f7]">
       <Sidebar
         activeView={activeView}
         hubFilter={hubFilter}
@@ -493,6 +539,8 @@ export default function App() {
           activeView={activeView}
           hubFilter={hubFilter}
           balance={records.bankroll.balance}
+          vip={vipStatus}
+          onClaimTopUp={handleClaimTopUp}
           onSelectView={selectView}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
@@ -755,13 +803,13 @@ export default function App() {
 
         {/* Quick Switcher Strip below any active game */}
         {activeView !== 'hub' && activeView !== 'apps' && (
-          <section className="mt-10 border-t border-[#213743] pt-7">
+          <section className="mt-10 border-t border-[#15181e] pt-7">
             <div className="mb-3 flex items-center justify-between gap-4">
               <h2 className="font-display text-base font-bold text-white">More Games</h2>
               <button
                 type="button"
                 onClick={() => selectView('hub', 'all')}
-                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#00e701] hover:text-[#1fff20]"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#60a5fa] hover:text-[#93c5fd]"
               >
                 <span>All 23 games</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -775,17 +823,17 @@ export default function App() {
                     key={game.id}
                     type="button"
                     onClick={() => selectView(game.id)}
-                    className="flex items-center gap-3 rounded-lg border border-[#2f4553] bg-[#0f212e] px-3 py-2.5 text-left transition-colors hover:border-[#00e701]/60 hover:bg-[#142a3a]"
+                    className="flex items-center gap-3 rounded-lg border border-[#262b36] bg-[#090b0e] px-3 py-2.5 text-left transition-colors hover:border-[#2563eb]/60 hover:bg-[#181c23]"
                   >
                     <GameThumbIcon id={game.id} className="h-10 w-10" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-sm font-semibold text-white">{game.title}</span>
-                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#879cb0]">
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#6b7280]">
                           {game.category === 'casino' ? 'Free' : quickStat(game.id)}
                         </span>
                       </div>
-                      <span className="mt-0.5 block truncate text-xs text-[#879cb0]">{game.subtitle}</span>
+                      <span className="mt-0.5 block truncate text-xs text-[#6b7280]">{game.subtitle}</span>
                     </div>
                   </button>
                 ))}

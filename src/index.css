@@ -8,8 +8,8 @@
 
 @layer base {
   html {
-    background-color: #1a2c38;
-    color: #f2f5f9;
+    background-color: #0e1014;
+    color: #f4f5f7;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -18,24 +18,24 @@
   a,
   input,
   select {
-    outline-color: #00e701;
+    outline-color: #3b82f6;
   }
 }
 
-/* Custom sleek dark scrollbar matching Stake layout */
+/* Clean minimal dark scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f212e;
+  background: #090b0e;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2f4553;
+  background: #262b36;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #405969;
+  background: #394150;
 }
 
 .tabular-nums {

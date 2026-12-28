@@ -282,87 +282,66 @@ export function GameHub({
           <button
             type="button"
             onClick={() => onSelectGame('alleyloot')}
-            className="group relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] p-5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#00e701]/60"
+            className="group relative flex min-h-[164px] items-center justify-between gap-5 overflow-hidden rounded-lg border border-[#262b36] bg-[#13161c] p-6 text-left transition-colors duration-150 hover:border-[#3b82f6]/60 hover:bg-[#171b23]"
           >
-            <img
-              src="/src/assets/images/alley_backdrop_1798443671631.jpg"
-              alt="Alley Loot midnight Parisian alley backdrop"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f212e]/95 via-[#0f212e]/75 to-[#0f212e]/35"
-            />
-            <div className="relative z-10 flex items-start justify-between gap-4">
+            <div className="flex flex-col justify-between gap-4">
               <div>
-                <div className="text-[11px] font-semibold text-[#00e701]">
+                <div className="text-[11px] font-medium text-[#60a5fa]">
                   6×5 Cluster · Golden Squares
                 </div>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white">
                   Alley Loot
                 </h2>
-                <p className="mt-1 max-w-xs text-xs text-[#d5dceb]">
+                <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#9ca3af]">
                   Rainbow Coin Collector, Clovers, Collector Pots, and 100× / 250× Bonus Buys.
                 </p>
               </div>
-              <img
-                src="/src/assets/images/sym_bandit_badge_1798443673803.jpg"
-                alt="Bandit raccoon mascot"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="hidden h-20 w-20 shrink-0 rounded-lg border border-[#2f4553] object-cover shadow-lg sm:block"
-              />
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#2563eb] px-3.5 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-[#3b82f6]">
+                  Play Alley Loot
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </div>
-            <div className="relative z-10 mt-4">
-              <span className="inline-flex items-center gap-1.5 rounded bg-[#00e701] px-3.5 py-1.5 text-xs font-bold text-[#013e01] transition-colors group-hover:bg-[#1fff20]">
-                Play Alley Loot
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
+            <div className="hidden h-28 w-22 shrink-0 overflow-hidden rounded-md border border-[#262b36] sm:block">
+              <GameCoverArt id="alleyloot" />
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => onSelectGame('ashfall')}
-            className="group relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] p-5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-amber-400/60"
+            className="group relative flex min-h-[164px] items-center justify-between gap-5 overflow-hidden rounded-lg border border-[#262b36] bg-[#13161c] p-6 text-left transition-colors duration-150 hover:border-[#e59d5c]/60 hover:bg-[#1a1817]"
           >
-            <img
-              src="/src/assets/images/ashfall_backdrop_1798442819537.jpg"
-              alt="Ashfall western canyon backdrop"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f212e]/95 via-[#0f212e]/75 to-[#0f212e]/35"
-            />
-            <div className="relative z-10">
-              <div className="text-[11px] font-semibold text-amber-400">
-                5×4 Duel · Expanding VS Wilds
+            <div className="flex flex-col justify-between gap-4">
+              <div>
+                <div className="text-[11px] font-medium text-[#e59d5c]">
+                  5×4 Duel · Expanding VS Wilds
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white">
+                  Ashfall
+                </h2>
+                <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#9ca3af]">
+                  14 paylines, 2×–50× VS duel multipliers, and 3-tier Bonus Buys.
+                </p>
               </div>
-              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white">
-                Ashfall
-              </h2>
-              <p className="mt-1 max-w-xs text-xs text-[#d5dceb]">
-                14 paylines, 2×–50× VS duel multipliers, and 3-tier Bonus Buys.
-              </p>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#212630] px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-[#303746] transition-colors group-hover:bg-[#2a313e]">
+                  Play Ashfall
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </div>
-            <div className="relative z-10 mt-4">
-              <span className="inline-flex items-center gap-1.5 rounded bg-[#213743] px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-[#2f4553] transition-colors group-hover:bg-[#2f4553]">
-                Play Ashfall
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
+            <div className="hidden h-28 w-22 shrink-0 overflow-hidden rounded-md border border-[#2f2924] sm:block">
+              <GameCoverArt id="ashfall" />
             </div>
           </button>
         </div>
       )}
 
       {/* Filter Tabs + Life Bankroll Bar */}
-      <div className="flex flex-col gap-4 border-b border-[#213743] pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex w-fit items-center gap-1 rounded-full bg-[#0f212e] p-1">
+      <div className="flex flex-col gap-4 border-b border-[#15181e] pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#262b36] bg-[#090b0e] p-1">
           {(
             [
               { id: 'all', label: 'Lobby (23)' },
@@ -375,8 +354,8 @@ export function GameHub({
               key={tab.id}
               type="button"
               onClick={() => onFilterChange(tab.id)}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                filter === tab.id ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3] hover:text-white'
+              className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                filter === tab.id ? 'bg-[#2563eb] text-[#ffffff]' : 'text-[#9ca3af] hover:text-white'
               }`}
             >
               {tab.label}
@@ -385,15 +364,15 @@ export function GameHub({
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="font-mono tabular-nums text-[#b1bad3]">
+          <span className="font-mono tabular-nums text-[#9ca3af]">
             Life #{br.lifeNumber} · Peak <strong className="text-white">{formatMoney(br.peakBalance)}</strong> ·{' '}
             <strong
               className={
                 currentReturnPct > 0
-                  ? 'text-[#00e701]'
+                  ? 'text-[#10b981]'
                   : currentReturnPct < 0
                     ? 'text-[#ed4163]'
-                    : 'text-[#b1bad3]'
+                    : 'text-[#9ca3af]'
               }
             >
               {currentReturnPct > 0 ? '+' : ''}
@@ -403,7 +382,7 @@ export function GameHub({
           <button
             type="button"
             onClick={() => setShowNewLife((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded bg-[#213743] px-3 py-1.5 font-semibold text-white hover:bg-[#2f4553]"
+            className="inline-flex items-center gap-1.5 rounded bg-[#15181e] px-3 py-1.5 font-semibold text-white hover:bg-[#262b36]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{showNewLife ? 'Close' : 'Restart Balance'}</span>
@@ -413,12 +392,12 @@ export function GameHub({
 
       {/* Inline New Life Selector */}
       {showNewLife && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#2f4553] bg-[#0f212e] px-4 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#262b36] bg-[#090b0e] px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs text-[#b1bad3]">
+            <span className="text-xs text-[#9ca3af]">
               Archives Life #{br.lifeNumber} to leaderboard. New start balance:
             </span>
-            <div className="inline-flex items-center gap-1 rounded bg-[#1a2c38] p-1">
+            <div className="inline-flex items-center gap-1 rounded bg-[#0e1014] p-1">
               {START_BALANCE_PRESETS.map((amt) => (
                 <button
                   key={amt}
@@ -426,8 +405,8 @@ export function GameHub({
                   onClick={() => setSelectedStart(amt)}
                   className={`rounded px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors ${
                     selectedStart === amt
-                      ? 'bg-[#00e701] text-[#013e01]'
-                      : 'text-[#b1bad3] hover:text-white'
+                      ? 'bg-[#2563eb] text-[#ffffff]'
+                      : 'text-[#9ca3af] hover:text-white'
                   }`}
                 >
                   ${amt >= 1000 ? `${amt / 1000}k` : amt}
@@ -442,14 +421,14 @@ export function GameHub({
                 onStartNewLife(selectedStart);
                 setShowNewLife(false);
               }}
-              className="rounded bg-[#00e701] px-3.5 py-1.5 text-xs font-bold text-[#013e01] hover:bg-[#1fff20]"
+              className="rounded bg-[#2563eb] px-3.5 py-1.5 text-xs font-bold text-[#ffffff] hover:bg-[#3b82f6]"
             >
               Start Life #{br.roundsPlayed > 0 || br.balance !== br.startingBalance ? br.lifeNumber + 1 : br.lifeNumber}
             </button>
             <button
               type="button"
               onClick={() => setShowNewLife(false)}
-              className="rounded bg-[#213743] px-3 py-1.5 text-xs text-[#d5dceb] hover:bg-[#2f4553]"
+              className="rounded bg-[#15181e] px-3 py-1.5 text-xs text-[#e2e5ea] hover:bg-[#262b36]"
             >
               Cancel
             </button>
@@ -457,14 +436,14 @@ export function GameHub({
         </div>
       )}
 
-      {/* Stake-Style Casino / Slots Tile Grid */}
+      {/* Casino / Slots Tile Grid */}
       {visibleCasino.length > 0 && (
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-white">
               {filter === 'slots' ? 'Slots' : 'Casino & Slots'}
             </h2>
-            <span className="text-xs text-[#879cb0]">{visibleCasino.length} games</span>
+            <span className="text-xs text-[#6b7280]">{visibleCasino.length} games</span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
             {visibleCasino.map((item) => (
@@ -472,22 +451,22 @@ export function GameHub({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectGame(item.id)}
-                className="group flex flex-col overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] text-left transition-transform duration-150 hover:-translate-y-1 hover:border-[#00e701]/60"
+                className="group flex flex-col overflow-hidden rounded-lg border border-[#262b36] bg-[#090b0e] text-left transition-transform duration-150 hover:-translate-y-1 hover:border-[#2563eb]/60"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0b1923]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#07080b]">
                   <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
                     <GameCoverArt id={item.id} />
                   </div>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f212e]/90 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090b0e]/90 via-transparent to-transparent" />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-3">
                   <div>
                     <div className="truncate text-sm font-bold text-white">{item.title}</div>
-                    <div className="mt-0.5 truncate text-[11px] text-[#879cb0]">
+                    <div className="mt-0.5 truncate text-[11px] text-[#6b7280]">
                       {item.subtitle}
                     </div>
                   </div>
-                  <div className="mt-1.5 font-mono text-[11px] font-semibold tabular-nums text-[#00e701]">
+                  <div className="mt-1.5 font-mono text-[11px] font-medium tabular-nums text-[#60a5fa]">
                     {item.stat}
                   </div>
                 </div>
@@ -502,7 +481,7 @@ export function GameHub({
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-white">Arcade & Puzzles</h2>
-            <span className="text-xs text-[#879cb0]">{visibleArcade.length} games</span>
+            <span className="text-xs text-[#6b7280]">{visibleArcade.length} games</span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {visibleArcade.map((item) => (
@@ -510,14 +489,14 @@ export function GameHub({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectGame(item.id)}
-                className="group flex items-center gap-3 overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#00e701]/60 hover:bg-[#142a3a]"
+                className="group flex items-center gap-3 overflow-hidden rounded-lg border border-[#262b36] bg-[#090b0e] p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#2563eb]/60 hover:bg-[#181c23]"
               >
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[#2f4553]">
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[#262b36]">
                   <GameCoverArt id={item.id} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-bold text-white">{item.title}</div>
-                  <div className="font-mono text-[11px] tabular-nums text-[#879cb0]">
+                  <div className="font-mono text-[11px] tabular-nums text-[#6b7280]">
                     Best: {item.stat}
                   </div>
                 </div>
@@ -527,18 +506,18 @@ export function GameHub({
         </div>
       )}
 
-      {/* Stake-Style Leaderboard & Recent Bets */}
+      {/* Leaderboard & Recent Bets */}
       <div className="grid gap-6 xl:grid-cols-2">
         {/* Per-Life Leaderboard */}
         <div>
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="font-display text-base font-bold text-white">Life Leaderboard</h2>
-            <div className="inline-flex rounded-full bg-[#0f212e] p-0.5 text-xs">
+            <div className="inline-flex rounded-md border border-[#262b36] bg-[#090b0e] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setSortBy('peak')}
-                className={`rounded-full px-3 py-1 font-semibold ${
-                  sortBy === 'peak' ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3]'
+                className={`rounded px-3 py-1 font-semibold transition-colors ${
+                  sortBy === 'peak' ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
                 }`}
               >
                 Peak
@@ -546,8 +525,8 @@ export function GameHub({
               <button
                 type="button"
                 onClick={() => setSortBy('return')}
-                className={`rounded-full px-3 py-1 font-semibold ${
-                  sortBy === 'return' ? 'bg-[#2f4553] text-white' : 'text-[#b1bad3]'
+                className={`rounded px-3 py-1 font-semibold transition-colors ${
+                  sortBy === 'return' ? 'bg-[#262b36] text-white' : 'text-[#9ca3af] hover:text-white'
                 }`}
               >
                 Return %
@@ -555,15 +534,15 @@ export function GameHub({
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-[#2f4553] bg-[#0f212e]">
+          <div className="overflow-x-auto rounded-lg border border-[#262b36] bg-[#090b0e]">
             {leaderboardRows.length === 0 ? (
-              <div className="px-4 py-8 text-center text-xs text-[#879cb0]">
+              <div className="px-4 py-8 text-center text-xs text-[#6b7280]">
                 Play any casino round or restart your balance to record your first run.
               </div>
             ) : (
               <table className="w-full min-w-[460px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="text-[#b1bad3]">
+                  <tr className="text-[#9ca3af]">
                     <th className="px-3.5 py-2.5 font-medium">Run</th>
                     <th className="px-3.5 py-2.5 text-right font-medium">Peak</th>
                     <th className="px-3.5 py-2.5 text-right font-medium">Return</th>
@@ -574,12 +553,12 @@ export function GameHub({
                   {leaderboardRows.slice(0, 8).map((row, idx) => (
                     <tr
                       key={`${row.lifeNumber}-${row.isActive ? 'live' : 'done'}`}
-                      className={idx % 2 === 0 ? 'bg-[#213743]/55' : 'bg-transparent'}
+                      className={idx % 2 === 0 ? 'bg-[#15181e]/55' : 'bg-transparent'}
                     >
                       <td className="px-3.5 py-2.5 font-medium text-white">
                         Life #{row.lifeNumber}
                         {!row.isActive && (
-                          <span className="ml-2 text-[11px] text-[#879cb0]">
+                          <span className="ml-2 text-[11px] text-[#6b7280]">
                             {formatShortDate(row.endedAt)}
                           </span>
                         )}
@@ -590,18 +569,18 @@ export function GameHub({
                       <td
                         className={`px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums ${
                           row.returnPct > 0
-                            ? 'text-[#00e701]'
+                            ? 'text-[#10b981]'
                             : row.returnPct < 0
                               ? 'text-[#ed4163]'
-                              : 'text-[#b1bad3]'
+                              : 'text-[#9ca3af]'
                         }`}
                       >
                         {row.returnPct > 0 ? '+' : ''}
                         {row.returnPct.toFixed(1)}%
                       </td>
-                      <td className="px-3.5 py-2.5 text-right text-[#b1bad3]">
+                      <td className="px-3.5 py-2.5 text-right text-[#9ca3af]">
                         {row.isActive ? (
-                          <span className="font-semibold text-[#00e701]">Active</span>
+                          <span className="font-semibold text-[#10b981]">Active</span>
                         ) : row.reason === 'bankrupt' ? (
                           <span className="text-[#ed4163]">Bankrupt</span>
                         ) : (
@@ -620,17 +599,17 @@ export function GameHub({
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-white">Recent Bets</h2>
-            <span className="text-xs text-[#879cb0]">Life #{br.lifeNumber}</span>
+            <span className="text-xs text-[#6b7280]">Life #{br.lifeNumber}</span>
           </div>
-          <div className="overflow-x-auto rounded-lg border border-[#2f4553] bg-[#0f212e]">
+          <div className="overflow-x-auto rounded-lg border border-[#262b36] bg-[#090b0e]">
             {br.history.length === 0 ? (
-              <div className="px-4 py-8 text-center text-xs text-[#879cb0]">
+              <div className="px-4 py-8 text-center text-xs text-[#6b7280]">
                 Your latest virtual spins and hands will appear here.
               </div>
             ) : (
               <table className="w-full min-w-[460px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="text-[#b1bad3]">
+                  <tr className="text-[#9ca3af]">
                     <th className="px-3.5 py-2.5 font-medium">Game</th>
                     <th className="px-3.5 py-2.5 text-right font-medium">Bet</th>
                     <th className="px-3.5 py-2.5 text-right font-medium">P/L</th>
@@ -641,24 +620,24 @@ export function GameHub({
                   {br.history.slice(0, 8).map((entry, idx) => (
                     <tr
                       key={entry.id}
-                      className={idx % 2 === 0 ? 'bg-[#213743]/55' : 'bg-transparent'}
+                      className={idx % 2 === 0 ? 'bg-[#15181e]/55' : 'bg-transparent'}
                     >
                       <td className="px-3.5 py-2.5 font-medium text-white">
                         {entry.game}
-                        <span className="ml-2 text-[11px] font-normal text-[#879cb0]">
+                        <span className="ml-2 text-[11px] font-normal text-[#6b7280]">
                           {entry.note}
                         </span>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#b1bad3]">
+                      <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[#9ca3af]">
                         {formatMoney(entry.wager)}
                       </td>
                       <td
                         className={`px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums ${
                           entry.delta > 0
-                            ? 'text-[#00e701]'
+                            ? 'text-[#10b981]'
                             : entry.delta < 0
                               ? 'text-[#ed4163]'
-                              : 'text-[#b1bad3]'
+                              : 'text-[#9ca3af]'
                         }`}
                       >
                         {formatSignedMoney(entry.delta)}
@@ -676,22 +655,22 @@ export function GameHub({
       </div>
 
       {/* FrameCut Cross-Domain Link + Clear Data */}
-      <div className="flex flex-col justify-between gap-4 border-t border-[#213743] pt-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-t border-[#15181e] pt-5 sm:flex-row sm:items-center">
         <a
           href="https://framecut.compil.me/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#d5dceb] hover:text-white"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#e2e5ea] hover:text-white"
         >
-          <Scissors className="h-3.5 w-3.5 text-[#00e701]" />
+          <Scissors className="h-3.5 w-3.5 text-[#60a5fa]" />
           <span>FrameCut · Convert YouTube videos to Shorts</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-[#879cb0]" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#6b7280]" />
         </a>
 
         <div className="flex items-center gap-2">
           {confirmClear ? (
             <>
-              <span className="text-xs text-[#b1bad3]">Erase all data?</span>
+              <span className="text-xs text-[#9ca3af]">Erase all data?</span>
               <button
                 type="button"
                 onClick={() => {
@@ -705,7 +684,7 @@ export function GameHub({
               <button
                 type="button"
                 onClick={() => setConfirmClear(false)}
-                className="rounded bg-[#213743] px-3 py-1.5 text-xs text-white"
+                className="rounded bg-[#15181e] px-3 py-1.5 text-xs text-white"
               >
                 Cancel
               </button>
@@ -714,7 +693,7 @@ export function GameHub({
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
-              className="flex items-center gap-1.5 rounded bg-[#0f212e] px-3 py-1.5 text-xs text-[#b1bad3] ring-1 ring-[#2f4553] hover:text-white"
+              className="flex items-center gap-1.5 rounded bg-[#090b0e] px-3 py-1.5 text-xs text-[#9ca3af] ring-1 ring-[#262b36] hover:text-white"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Clear Data</span>
