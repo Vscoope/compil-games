@@ -1,20 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bomb,
-  Clover,
-  Dices,
-  Flame,
-  Gamepad2,
-  Grid3x3,
-  RotateCcw,
-  Scissors,
-  Sparkles,
-  Spade,
-  Trash2,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, RotateCcw, Scissors, Trash2 } from 'lucide-react';
 import type { GameId, GameRecords, HubFilter, LifeRecord } from '../lib/types';
 import {
   formatMoney,
@@ -23,6 +8,7 @@ import {
   formatSignedMoney,
   START_BALANCE_PRESETS,
 } from '../lib/storage';
+import { GameCoverArt } from './GameCoverArt';
 
 interface GameHubProps {
   filter: HubFilter;
@@ -40,9 +26,6 @@ interface CatalogItem {
   title: string;
   subtitle: string;
   stat: string;
-  accent: string;
-  icon: typeof Clover;
-  image?: string;
 }
 
 export function GameHub({
@@ -63,191 +46,206 @@ export function GameHub({
   const currentReturnPct =
     br.startingBalance > 0 ? Math.round((netPL / br.startingBalance) * 1000) / 10 : 0;
 
-  const catalog: CatalogItem[] = [
-    // SLOTS (5)
-    {
-      id: 'alleyloot',
-      category: 'casino',
-      isSlot: true,
-      title: 'Alley Loot',
-      subtitle: '6×5 Cluster · Golden Squares · Coin Collector',
-      stat: '~96% RTP',
-      accent: 'from-[#0d3b2c] to-[#0f212e]',
-      icon: Clover,
-      image: '/src/assets/images/sym_bandit_badge_1798443673803.jpg',
-    },
-    {
-      id: 'ashfall',
-      category: 'casino',
-      isSlot: true,
-      title: 'Ashfall',
-      subtitle: '5×4 Western · Expanding VS Wilds',
-      stat: '~97% RTP',
-      accent: 'from-[#3b1c15] to-[#0f212e]',
-      icon: Flame,
-      image: '/src/assets/images/ashfall_backdrop_1798442819537.jpg',
-    },
-    {
-      id: 'fruitcascade',
-      category: 'casino',
-      isSlot: true,
-      title: 'Cluster Cascade',
-      subtitle: '5×5 Tumbling · Super Buy',
-      stat: '~99.2% RTP',
-      accent: 'from-[#282047] to-[#0f212e]',
-      icon: Sparkles,
-    },
-    {
-      id: 'slots5',
-      category: 'casino',
-      isSlot: true,
-      title: 'Diamond 5×3',
-      subtitle: '5 Lines · Sticky Wild Buy',
-      stat: '98.06% RTP',
-      accent: 'from-[#16324f] to-[#0f212e]',
-      icon: Grid3x3,
-    },
-    {
-      id: 'slots',
-      category: 'casino',
-      isSlot: true,
-      title: 'Classic Slots',
-      subtitle: '3-Reel Strip · 25× Buy',
-      stat: '97.12% RTP',
-      accent: 'from-[#382817] to-[#0f212e]',
-      icon: Dices,
-    },
-    // CASINO ORIGINALS & TABLE (5)
-    {
-      id: 'crash',
-      category: 'casino',
-      title: 'Crash',
-      subtitle: 'Multiplier curve · Auto cashout',
-      stat: '50× cap',
-      accent: 'from-[#1b3c28] to-[#0f212e]',
-      icon: TrendingUp,
-    },
-    {
-      id: 'blackjack',
-      category: 'casino',
-      title: 'Blackjack',
-      subtitle: '6-deck · 3:2 natural',
-      stat: 'Table',
-      accent: 'from-[#17362e] to-[#0f212e]',
-      icon: Spade,
-    },
-    {
-      id: 'roulette',
-      category: 'casino',
-      title: 'Roulette',
-      subtitle: 'European 0–36 wheel',
-      stat: '35:1 max',
-      accent: 'from-[#3d1d27] to-[#0f212e]',
-      icon: Dices,
-    },
-    {
-      id: 'videopoker',
-      category: 'casino',
-      title: 'Video Poker',
-      subtitle: 'Jacks or Better draw',
-      stat: '250× Royal',
-      accent: 'from-[#1a314c] to-[#0f212e]',
-      icon: Spade,
-    },
-    {
-      id: 'hilo',
-      category: 'casino',
-      title: 'Hi-Lo',
-      subtitle: 'Card odds predictor',
-      stat: 'Odds',
-      accent: 'from-[#282b45] to-[#0f212e]',
-      icon: Spade,
-    },
-    // ARCADE (8)
-    {
-      id: 'minesweeper',
-      category: 'arcade',
-      title: 'Minesweeper',
-      subtitle: 'Logic grid · Presets & custom',
-      stat: formatSeconds(records.minesweeper.beginner.bestSeconds),
-      accent: 'from-[#223544] to-[#0f212e]',
-      icon: Bomb,
-    },
-    {
-      id: '2048',
-      category: 'arcade',
-      title: '2048',
-      subtitle: 'Sliding tile merge · Undo',
-      stat: records.game2048.bestScore > 0 ? records.game2048.bestScore.toLocaleString() : '—',
-      accent: 'from-[#362c1c] to-[#0f212e]',
-      icon: Grid3x3,
-    },
-    {
-      id: 'snake',
-      category: 'arcade',
-      title: 'Snake',
-      subtitle: '3 speeds · Edge wrap',
-      stat: records.snake.highScore.classic > 0 ? String(records.snake.highScore.classic) : '—',
-      accent: 'from-[#173629] to-[#0f212e]',
-      icon: Gamepad2,
-    },
-    {
-      id: 'connectfour',
-      category: 'arcade',
-      title: 'Connect Four',
-      subtitle: '7×6 vs AI or 2P',
-      stat: `${records.connectfour.wins}W`,
-      accent: 'from-[#1b314a] to-[#0f212e]',
-      icon: Grid3x3,
-    },
-    {
-      id: 'tictactoe',
-      category: 'arcade',
-      title: 'Tic-Tac-Toe',
-      subtitle: 'Minimax AI or 2P',
-      stat: `${records.tictactoe.wins}W`,
-      accent: 'from-[#263240] to-[#0f212e]',
-      icon: Grid3x3,
-    },
-    {
-      id: 'memory',
-      category: 'arcade',
-      title: 'Memory Match',
-      subtitle: '4×4 and 6×4 pairs',
-      stat: records.memory['4x4'].bestMoves !== null ? `${records.memory['4x4'].bestMoves}m` : '—',
-      accent: 'from-[#2b2944] to-[#0f212e]',
-      icon: Sparkles,
-    },
-    {
-      id: 'simon',
-      category: 'arcade',
-      title: 'Simon Says',
-      subtitle: 'Audio & light sequence',
-      stat: records.simon.bestLevel > 0 ? `L${records.simon.bestLevel}` : '—',
-      accent: 'from-[#1d3442] to-[#0f212e]',
-      icon: Gamepad2,
-    },
-    {
-      id: 'reaction',
-      category: 'arcade',
-      title: 'Reaction Test',
-      subtitle: '5-round reflex timer',
-      stat: records.reaction.bestMs !== null ? `${records.reaction.bestMs} ms` : '—',
-      accent: 'from-[#1f343f] to-[#0f212e]',
-      icon: TrendingUp,
-    },
-  ];
+  const catalog = useMemo<CatalogItem[]>(
+    () => [
+      // SLOTS (5)
+      {
+        id: 'alleyloot',
+        category: 'casino',
+        isSlot: true,
+        title: 'Alley Loot',
+        subtitle: '6×5 Cluster · Golden Squares · Coin Collector',
+        stat: '~96% RTP',
+      },
+      {
+        id: 'ashfall',
+        category: 'casino',
+        isSlot: true,
+        title: 'Ashfall',
+        subtitle: '5×4 Western · Expanding VS Wilds',
+        stat: '~97% RTP',
+      },
+      {
+        id: 'fruitcascade',
+        category: 'casino',
+        isSlot: true,
+        title: 'Cluster Cascade',
+        subtitle: '5×5 Tumbling · Super Buy',
+        stat: '~99.2% RTP',
+      },
+      {
+        id: 'slots5',
+        category: 'casino',
+        isSlot: true,
+        title: 'Diamond 5×3',
+        subtitle: '5 Lines · Sticky Wild Buy',
+        stat: '98.06% RTP',
+      },
+      {
+        id: 'slots',
+        category: 'casino',
+        isSlot: true,
+        title: 'Classic Slots',
+        subtitle: '3-Reel Strip · 25× Buy',
+        stat: '97.12% RTP',
+      },
+      // ORIGINALS (6)
+      {
+        id: 'mines',
+        category: 'casino',
+        title: 'Mines',
+        subtitle: '5×5 gem grid · 1–24 mines',
+        stat: '99% RTP',
+      },
+      {
+        id: 'plinko',
+        category: 'casino',
+        title: 'Plinko',
+        subtitle: '8–16 rows · Canvas physics',
+        stat: '1000× max',
+      },
+      {
+        id: 'dice',
+        category: 'casino',
+        title: 'Dice',
+        subtitle: 'Roll over/under · 1% edge',
+        stat: '99% RTP',
+      },
+      {
+        id: 'limbo',
+        category: 'casino',
+        title: 'Limbo',
+        subtitle: 'Target multiplier · Instant',
+        stat: '99% RTP',
+      },
+      {
+        id: 'towers',
+        category: 'casino',
+        title: 'Towers',
+        subtitle: '8-floor vertical climb',
+        stat: '99% RTP',
+      },
+      {
+        id: 'crash',
+        category: 'casino',
+        title: 'Crash',
+        subtitle: 'Multiplier curve · Auto cashout',
+        stat: '50× cap',
+      },
+      {
+        id: 'blackjack',
+        category: 'casino',
+        title: 'Blackjack',
+        subtitle: '6-deck · 3:2 natural',
+        stat: 'Table',
+      },
+      {
+        id: 'roulette',
+        category: 'casino',
+        title: 'Roulette',
+        subtitle: 'European 0–36 wheel',
+        stat: '35:1 max',
+      },
+      {
+        id: 'videopoker',
+        category: 'casino',
+        title: 'Video Poker',
+        subtitle: 'Jacks or Better draw',
+        stat: '250× Royal',
+      },
+      {
+        id: 'hilo',
+        category: 'casino',
+        title: 'Hi-Lo',
+        subtitle: 'Card odds predictor',
+        stat: 'Odds',
+      },
+      // ARCADE (8)
+      {
+        id: 'minesweeper',
+        category: 'arcade',
+        title: 'Minesweeper',
+        subtitle: 'Logic grid · Presets & custom',
+        stat: formatSeconds(records.minesweeper.beginner.bestSeconds),
+      },
+      {
+        id: '2048',
+        category: 'arcade',
+        title: '2048',
+        subtitle: 'Sliding tile merge · Undo',
+        stat: records.game2048.bestScore > 0 ? records.game2048.bestScore.toLocaleString() : '—',
+      },
+      {
+        id: 'snake',
+        category: 'arcade',
+        title: 'Snake',
+        subtitle: '3 speeds · Edge wrap',
+        stat: records.snake.highScore.classic > 0 ? String(records.snake.highScore.classic) : '—',
+      },
+      {
+        id: 'connectfour',
+        category: 'arcade',
+        title: 'Connect Four',
+        subtitle: '7×6 vs AI or 2P',
+        stat: `${records.connectfour.wins}W`,
+      },
+      {
+        id: 'tictactoe',
+        category: 'arcade',
+        title: 'Tic-Tac-Toe',
+        subtitle: 'Minimax AI or 2P',
+        stat: `${records.tictactoe.wins}W`,
+      },
+      {
+        id: 'memory',
+        category: 'arcade',
+        title: 'Memory Match',
+        subtitle: '4×4 and 6×4 pairs',
+        stat: records.memory['4x4'].bestMoves !== null ? `${records.memory['4x4'].bestMoves}m` : '—',
+      },
+      {
+        id: 'simon',
+        category: 'arcade',
+        title: 'Simon Says',
+        subtitle: 'Audio & light sequence',
+        stat: records.simon.bestLevel > 0 ? `L${records.simon.bestLevel}` : '—',
+      },
+      {
+        id: 'reaction',
+        category: 'arcade',
+        title: 'Reaction Test',
+        subtitle: '5-round reflex timer',
+        stat: records.reaction.bestMs !== null ? `${records.reaction.bestMs} ms` : '—',
+      },
+    ],
+    [
+      records.connectfour.wins,
+      records.game2048.bestScore,
+      records.memory,
+      records.minesweeper.beginner.bestSeconds,
+      records.reaction.bestMs,
+      records.simon.bestLevel,
+      records.snake.highScore.classic,
+      records.tictactoe.wins,
+    ],
+  );
 
-  const visibleCasino =
-    filter === 'arcade'
-      ? []
-      : filter === 'slots'
-        ? catalog.filter((i) => i.isSlot)
-        : catalog.filter((i) => i.category === 'casino');
-  const visibleArcade =
-    filter === 'casino' || filter === 'slots'
-      ? []
-      : catalog.filter((i) => i.category === 'arcade');
+  const visibleCasino = useMemo(
+    () =>
+      filter === 'arcade'
+        ? []
+        : filter === 'slots'
+          ? catalog.filter((i) => i.isSlot)
+          : catalog.filter((i) => i.category === 'casino'),
+    [catalog, filter],
+  );
+  const visibleArcade = useMemo(
+    () =>
+      filter === 'casino' || filter === 'slots'
+        ? []
+        : catalog.filter((i) => i.category === 'arcade'),
+    [catalog, filter],
+  );
 
   const leaderboardRows = useMemo(() => {
     const activeRow: LifeRecord & { isActive?: boolean } = {
@@ -289,6 +287,7 @@ export function GameHub({
             <img
               src="/src/assets/images/alley_backdrop_1798443671631.jpg"
               alt="Alley Loot midnight Parisian alley backdrop"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-300 group-hover:scale-[1.03]"
             />
@@ -311,6 +310,7 @@ export function GameHub({
               <img
                 src="/src/assets/images/sym_bandit_badge_1798443673803.jpg"
                 alt="Bandit raccoon mascot"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="hidden h-20 w-20 shrink-0 rounded-lg border border-[#2f4553] object-cover shadow-lg sm:block"
               />
@@ -331,6 +331,7 @@ export function GameHub({
             <img
               src="/src/assets/images/ashfall_backdrop_1798442819537.jpg"
               alt="Ashfall western canyon backdrop"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-300 group-hover:scale-[1.03]"
             />
@@ -364,9 +365,9 @@ export function GameHub({
         <div className="inline-flex w-fit items-center gap-1 rounded-full bg-[#0f212e] p-1">
           {(
             [
-              { id: 'all', label: 'Lobby (18)' },
+              { id: 'all', label: 'Lobby (23)' },
               { id: 'slots', label: 'Slots (5)' },
-              { id: 'casino', label: 'Casino (10)' },
+              { id: 'casino', label: 'Casino (15)' },
               { id: 'arcade', label: 'Arcade (8)' },
             ] as { id: HubFilter; label: string }[]
           ).map((tab) => (
@@ -466,44 +467,32 @@ export function GameHub({
             <span className="text-xs text-[#879cb0]">{visibleCasino.length} games</span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-            {visibleCasino.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectGame(item.id)}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] text-left transition-transform duration-150 hover:-translate-y-1 hover:border-[#4c697c]"
-                >
-                  <div
-                    className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-gradient-to-br ${item.accent}`}
-                  >
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <Icon className="h-9 w-9 text-[#d5dceb]/85 transition-transform duration-200 group-hover:scale-110" />
-                    )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f212e]/75 via-transparent to-transparent" />
+            {visibleCasino.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectGame(item.id)}
+                className="group flex flex-col overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] text-left transition-transform duration-150 hover:-translate-y-1 hover:border-[#00e701]/60"
+              >
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0b1923]">
+                  <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+                    <GameCoverArt id={item.id} />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-3">
-                    <div>
-                      <div className="truncate text-sm font-bold text-white">{item.title}</div>
-                      <div className="mt-0.5 truncate text-[11px] text-[#879cb0]">
-                        {item.subtitle}
-                      </div>
-                    </div>
-                    <div className="mt-2 font-mono text-[11px] font-semibold tabular-nums text-[#00e701]">
-                      {item.stat}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f212e]/90 via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-3">
+                  <div>
+                    <div className="truncate text-sm font-bold text-white">{item.title}</div>
+                    <div className="mt-0.5 truncate text-[11px] text-[#879cb0]">
+                      {item.subtitle}
                     </div>
                   </div>
-                </button>
-              );
-            })}
+                  <div className="mt-1.5 font-mono text-[11px] font-semibold tabular-nums text-[#00e701]">
+                    {item.stat}
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       )}
@@ -516,29 +505,24 @@ export function GameHub({
             <span className="text-xs text-[#879cb0]">{visibleArcade.length} games</span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {visibleArcade.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectGame(item.id)}
-                  className="group flex items-center gap-3 rounded-lg border border-[#2f4553] bg-[#0f212e] p-3.5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#4c697c] hover:bg-[#142a3a]"
-                >
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-gradient-to-br ${item.accent} text-white`}
-                  >
-                    <Icon className="h-5 w-5" />
+            {visibleArcade.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectGame(item.id)}
+                className="group flex items-center gap-3 overflow-hidden rounded-lg border border-[#2f4553] bg-[#0f212e] p-2.5 text-left transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#00e701]/60 hover:bg-[#142a3a]"
+              >
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[#2f4553]">
+                  <GameCoverArt id={item.id} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-bold text-white">{item.title}</div>
+                  <div className="font-mono text-[11px] tabular-nums text-[#879cb0]">
+                    Best: {item.stat}
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-bold text-white">{item.title}</div>
-                    <div className="font-mono text-[11px] tabular-nums text-[#879cb0]">
-                      Best: {item.stat}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       )}

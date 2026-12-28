@@ -11,6 +11,11 @@ export type ArcadeGameId =
 export type CasinoGameId =
   | 'alleyloot'
   | 'ashfall'
+  | 'mines'
+  | 'plinko'
+  | 'dice'
+  | 'limbo'
+  | 'towers'
   | 'blackjack'
   | 'roulette'
   | 'crash'

@@ -1,3 +1,5 @@
+import { fairRandomInt } from './fairRng';
+
 export type Suit = 'spades' | 'hearts' | 'diamonds' | 'clubs';
 export type Rank = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14; // 11=J, 12=Q, 13=K, 14=A
 
@@ -35,21 +37,24 @@ export function rankLabel(rank: Rank): string {
   return String(rank);
 }
 
+let nextDeckId = 1;
+
 export function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = fairRandomInt(i + 1);
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
 }
 
 export function createDeck(decks = 1): PlayingCardData[] {
+  const deckTag = nextDeckId++;
   const cards: PlayingCardData[] = [];
   for (let d = 0; d < decks; d++) {
     for (const suit of SUITS) {
       for (const rank of RANKS) {
-        cards.push({ id: `${d}-${suit}-${rank}-${Math.random().toString(36).slice(2, 6)}`, suit, rank });
+        cards.push({ id: `${deckTag}-${d}-${suit}-${rank}`, suit, rank });
       }
     }
   }

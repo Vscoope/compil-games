@@ -59,8 +59,8 @@ export function AppSwitcher({ onOpenPlay, onOpenCasino, onOpenSlots }: AppSwitch
           <div className="mt-5 font-mono text-xs text-[#879cb0]">compil.me</div>
           <h2 className="mt-1 font-display text-2xl font-bold text-white">Compil Play</h2>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-[#b1bad3]">
-            18 browser games featuring Alley Loot, Ashfall, 5 fair virtual slots, Minesweeper,
-            arcade classics, and a free-play casino starting at $10,000.
+            23 browser games featuring Stake/Roobet-style Originals (Mines, Plinko, Dice, Limbo,
+            Towers, Crash), Alley Loot, Ashfall, 5 fair slots, and Minesweeper.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#213743] pt-4 text-xs">

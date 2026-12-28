@@ -121,3 +121,67 @@ export function shortHash(value: string): string {
   if (!value || value.length < 16) return value;
   return `${value.slice(0, 10)}...${value.slice(-8)}`;
 }
+
+/**
+ * Genuine Web Crypto HMAC-SHA256 hex digest (matches Stake/Roobet provably fair spec).
+ */
+export async function hmacSha256Hex(key: string, message: string): Promise<string> {
+  if (typeof window !== 'undefined' && window.crypto?.subtle) {
+    const enc = new TextEncoder();
+    const cryptoKey = await window.crypto.subtle.importKey(
+      'raw',
+      enc.encode(key),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const sig = await window.crypto.subtle.sign('HMAC', cryptoKey, enc.encode(message));
+    return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return sha256Hex(`${key}:${message}`);
+}
+
+/**
+ * Generates deterministic floats in [0, 1) from (serverSeed, clientSeed, nonce, cursor)
+ * using Stake-style 4-byte chunking over HMAC-SHA256 output.
+ */
+export async function provablyFairFloats(
+  serverSeed: string,
+  clientSeed: string,
+  nonce: number,
+  count: number,
+): Promise<number[]> {
+  const out: number[] = [];
+  let cursor = 0;
+  while (out.length < count) {
+    const hex = await hmacSha256Hex(serverSeed, `${clientSeed}:${nonce}:${cursor}`);
+    for (let i = 0; i + 8 <= hex.length && out.length < count; i += 8) {
+      const b0 = parseInt(hex.slice(i, i + 2), 16);
+      const b1 = parseInt(hex.slice(i + 2, i + 4), 16);
+      const b2 = parseInt(hex.slice(i + 4, i + 6), 16);
+      const b3 = parseInt(hex.slice(i + 6, i + 8), 16);
+      const value = b0 / 256 + b1 / 65536 + b2 / 16777216 + b3 / 4294967296;
+      out.push(value);
+    }
+    cursor++;
+  }
+  return out;
+}
+
+/**
+ * Deterministic Fisher-Yates shuffle driven by provablyFairFloats.
+ */
+export async function provablyFairShuffle<T>(
+  items: readonly T[],
+  serverSeed: string,
+  clientSeed: string,
+  nonce: number,
+): Promise<T[]> {
+  const arr = [...items];
+  const floats = await provablyFairFloats(serverSeed, clientSeed, nonce, Math.max(0, arr.length - 1));
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(floats[arr.length - 1 - i] * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}

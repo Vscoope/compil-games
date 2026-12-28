@@ -1,21 +1,15 @@
 import {
   ArrowUpRight,
-  Bomb,
-  Clover,
   Dices,
-  Flame,
   Gamepad2,
-  Grid3x3,
   Home,
   Menu,
-  Play,
   Scissors,
   Sparkles,
-  Spade,
-  TrendingUp,
   X,
 } from 'lucide-react';
-import type { HubFilter, ViewId } from '../lib/types';
+import type { GameId, HubFilter, ViewId } from '../lib/types';
+import { GameThumbIcon } from './GameCoverArt';
 
 interface SidebarProps {
   activeView: ViewId;
@@ -29,7 +23,8 @@ interface SidebarProps {
 
 interface SidebarItem {
   label: string;
-  icon: typeof Home;
+  icon?: typeof Home;
+  gameId?: GameId;
   active: boolean;
   onClick: () => void;
 }
@@ -57,13 +52,13 @@ export function Sidebar({
     },
     {
       label: 'Alley Loot',
-      icon: Clover,
+      gameId: 'alleyloot',
       active: activeView === 'alleyloot',
       onClick: () => go('alleyloot'),
     },
     {
       label: 'Ashfall',
-      icon: Flame,
+      gameId: 'ashfall',
       active: activeView === 'ashfall',
       onClick: () => go('ashfall'),
     },
@@ -78,19 +73,19 @@ export function Sidebar({
     },
     {
       label: 'Classic Slots',
-      icon: Play,
+      gameId: 'slots',
       active: activeView === 'slots',
       onClick: () => go('slots'),
     },
     {
       label: 'Diamond 5×3',
-      icon: Grid3x3,
+      gameId: 'slots5',
       active: activeView === 'slots5',
       onClick: () => go('slots5'),
     },
     {
       label: 'Cluster Cascade',
-      icon: Sparkles,
+      gameId: 'fruitcascade',
       active: activeView === 'fruitcascade',
       onClick: () => go('fruitcascade'),
     },
@@ -98,38 +93,68 @@ export function Sidebar({
 
   const originals: SidebarItem[] = [
     {
-      label: 'Casino (10)',
+      label: 'All Casino (15)',
       icon: Dices,
       active: activeView === 'hub' && hubFilter === 'casino',
       onClick: () => go('hub', 'casino'),
     },
     {
+      label: 'Mines',
+      gameId: 'mines',
+      active: activeView === 'mines',
+      onClick: () => go('mines'),
+    },
+    {
+      label: 'Plinko',
+      gameId: 'plinko',
+      active: activeView === 'plinko',
+      onClick: () => go('plinko'),
+    },
+    {
+      label: 'Dice',
+      gameId: 'dice',
+      active: activeView === 'dice',
+      onClick: () => go('dice'),
+    },
+    {
+      label: 'Limbo',
+      gameId: 'limbo',
+      active: activeView === 'limbo',
+      onClick: () => go('limbo'),
+    },
+    {
+      label: 'Towers',
+      gameId: 'towers',
+      active: activeView === 'towers',
+      onClick: () => go('towers'),
+    },
+    {
+      label: 'Crash',
+      gameId: 'crash',
+      active: activeView === 'crash',
+      onClick: () => go('crash'),
+    },
+    {
       label: 'Blackjack',
-      icon: Spade,
+      gameId: 'blackjack',
       active: activeView === 'blackjack',
       onClick: () => go('blackjack'),
     },
     {
       label: 'Roulette',
-      icon: Dices,
+      gameId: 'roulette',
       active: activeView === 'roulette',
       onClick: () => go('roulette'),
     },
     {
-      label: 'Crash',
-      icon: TrendingUp,
-      active: activeView === 'crash',
-      onClick: () => go('crash'),
-    },
-    {
       label: 'Video Poker',
-      icon: Spade,
+      gameId: 'videopoker',
       active: activeView === 'videopoker',
       onClick: () => go('videopoker'),
     },
     {
       label: 'Hi-Lo Cards',
-      icon: Play,
+      gameId: 'hilo',
       active: activeView === 'hilo',
       onClick: () => go('hilo'),
     },
@@ -144,27 +169,51 @@ export function Sidebar({
     },
     {
       label: 'Minesweeper',
-      icon: Bomb,
+      gameId: 'minesweeper',
       active: activeView === 'minesweeper',
       onClick: () => go('minesweeper'),
     },
     {
       label: '2048',
-      icon: Grid3x3,
+      gameId: '2048',
       active: activeView === '2048',
       onClick: () => go('2048'),
     },
     {
       label: 'Snake',
-      icon: Gamepad2,
+      gameId: 'snake',
       active: activeView === 'snake',
       onClick: () => go('snake'),
     },
     {
       label: 'Connect Four',
-      icon: Grid3x3,
+      gameId: 'connectfour',
       active: activeView === 'connectfour',
       onClick: () => go('connectfour'),
+    },
+    {
+      label: 'Tic-Tac-Toe',
+      gameId: 'tictactoe',
+      active: activeView === 'tictactoe',
+      onClick: () => go('tictactoe'),
+    },
+    {
+      label: 'Memory Match',
+      gameId: 'memory',
+      active: activeView === 'memory',
+      onClick: () => go('memory'),
+    },
+    {
+      label: 'Simon Says',
+      gameId: 'simon',
+      active: activeView === 'simon',
+      onClick: () => go('simon'),
+    },
+    {
+      label: 'Reaction Test',
+      gameId: 'reaction',
+      active: activeView === 'reaction',
+      onClick: () => go('reaction'),
     },
   ];
 
@@ -181,13 +230,17 @@ export function Sidebar({
             type="button"
             title={collapsed ? item.label : undefined}
             onClick={item.onClick}
-            className={`flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-[13px] font-medium transition-colors ${
+            className={`flex w-full items-center gap-2.5 rounded px-2.5 py-1.5 text-left text-[13px] font-medium transition-colors ${
               item.active
                 ? 'bg-[#213743] text-white'
                 : 'text-[#b1bad3] hover:bg-[#1a2c38] hover:text-white'
             } ${collapsed ? 'justify-center px-0' : ''}`}
           >
-            <Icon className={`h-4 w-4 shrink-0 ${item.active ? 'text-[#00e701]' : 'text-[#879cb0]'}`} />
+            {item.gameId ? (
+              <GameThumbIcon id={item.gameId} className="h-5 w-5" />
+            ) : Icon ? (
+              <Icon className={`h-4 w-4 shrink-0 ${item.active ? 'text-[#00e701]' : 'text-[#879cb0]'}`} />
+            ) : null}
             {!collapsed && <span className="truncate">{item.label}</span>}
           </button>
         );
@@ -233,7 +286,7 @@ export function Sidebar({
         <div className="border-t border-[#213743]" />
         {renderGroup('Slots', slots)}
         <div className="border-t border-[#213743]" />
-        {renderGroup('Casino', originals)}
+        {renderGroup('Originals & Casino', originals)}
         <div className="border-t border-[#213743]" />
         {renderGroup('Arcade', arcade)}
       </div>

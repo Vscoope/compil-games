@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatMoney, formatSignedMoney } from '../../lib/storage';
+import { fairRandomInt } from '../../lib/fairRng';
 import { playSound } from '../../lib/sound';
 import { BankrollBar } from './BankrollBar';
 
@@ -14,7 +15,7 @@ interface CrashGameProps {
 type Phase = 'idle' | 'running' | 'cashed' | 'crashed';
 
 function sampleCrashPoint(): number {
-  const r = Math.random();
+  const r = fairRandomInt(1_000_000) / 1_000_000;
   // 3% house edge distribution, capped at 50x
   const raw = 0.97 / Math.max(0.0194, 1 - r);
   return Math.max(1.0, Math.min(50, Math.floor(raw * 100) / 100));
@@ -51,8 +52,15 @@ export function CrashGame({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const w = canvas.width;
-    const h = canvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 680;
+    const h = canvas.clientHeight || 280;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     ctx.fillStyle = '#090c11';
     ctx.fillRect(0, 0, w, h);
 
@@ -67,7 +75,6 @@ export function CrashGame({
       ctx.stroke();
     }
 
-    const maxX = Math.max(4, Math.log(Math.max(1.1, mult)) / 0.14);
     const maxY = Math.max(2.0, mult * 1.15);
 
     const padL = 24;
@@ -89,7 +96,7 @@ export function CrashGame({
     ctx.moveTo(padL, h - padB);
     for (let i = 0; i <= steps; i++) {
       const progress = i / steps;
-      const curM = 1 + (mult - 1) * progress;
+      const curM = 1 + (mult - 1) * Math.pow(progress, 1.55);
       const x = padL + plotW * progress;
       const y = h - padB - plotH * ((curM - 1) / (maxY - 1));
       ctx.lineTo(x, y);
@@ -104,7 +111,7 @@ export function CrashGame({
     ctx.beginPath();
     for (let i = 0; i <= steps; i++) {
       const progress = i / steps;
-      const curM = 1 + (mult - 1) * progress;
+      const curM = 1 + (mult - 1) * Math.pow(progress, 1.55);
       const x = padL + plotW * progress;
       const y = h - padB - plotH * ((curM - 1) / (maxY - 1));
       if (i === 0) ctx.moveTo(x, y);
@@ -125,7 +132,6 @@ export function CrashGame({
     ctx.font = '500 11px "JetBrains Mono", monospace';
     ctx.fillText(`${maxY.toFixed(1)}×`, padL, padT - 6);
     ctx.fillText('1.0×', padL, h - 8);
-    void maxX;
   }, []);
 
   useEffect(() => {
@@ -183,6 +189,7 @@ export function CrashGame({
     playSound('chip');
 
     const loop = (now: number) => {
+      if (cashedOutRef.current) return;
       const elapsedSec = (now - startTimeRef.current) / 1000;
       const current = Math.floor(Math.exp(elapsedSec * 0.22) * 100) / 100;
 

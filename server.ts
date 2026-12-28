@@ -14,6 +14,11 @@ const isProduction = process.env.NODE_ENV === 'production';
 async function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -29,6 +34,14 @@ async function createApp() {
     const indexHtml = path.join(distDir, 'index.html');
 
     app.use(
+      '/assets',
+      express.static(path.join(distDir, 'assets'), {
+        maxAge: '1y',
+        immutable: true,
+      }),
+    );
+
+    app.use(
       express.static(distDir, {
         index: false,
         maxAge: '7d',
@@ -37,6 +50,7 @@ async function createApp() {
 
     app.get('*', (_req: Request, res: Response) => {
       if (fs.existsSync(indexHtml)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexHtml);
       } else {
         res.status(503).json({ error: 'Production build not found. Run npm run build first.' });

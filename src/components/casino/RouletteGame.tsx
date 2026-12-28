@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, Undo2 } from 'lucide-react';
 import { formatMoney, formatSignedMoney } from '../../lib/storage';
+import { fairRandomInt } from '../../lib/fairRng';
 import { playSound } from '../../lib/sound';
 import { BankrollBar } from './BankrollBar';
 
@@ -95,6 +96,11 @@ export function RouletteGame({
   } | null>(null);
 
   const totalBet = useMemo(() => bets.reduce((s, b) => s + b.amount, 0), [bets]);
+  const betMap = useMemo(() => {
+    const map = new Map<BetKey, number>();
+    for (const b of bets) map.set(b.key, (map.get(b.key) ?? 0) + b.amount);
+    return map;
+  }, [bets]);
 
   const drawWheel = useCallback((rotation: number) => {
     const canvas = canvasRef.current;
@@ -102,7 +108,13 @@ export function RouletteGame({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const size = canvas.width;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const size = 248;
+    if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const cx = size / 2;
     const cy = size / 2;
     const outerR = size * 0.46;
@@ -186,8 +198,7 @@ export function RouletteGame({
     playSound('chip');
   };
 
-  const betAmountFor = (key: BetKey) =>
-    bets.filter((b) => b.key === key).reduce((s, b) => s + b.amount, 0);
+  const betAmountFor = (key: BetKey) => betMap.get(key) ?? 0;
 
   const handleSpin = () => {
     if (spinning || bets.length === 0 || totalBet > balance) return;
@@ -195,7 +206,7 @@ export function RouletteGame({
     setLastOutcome(null);
     playSound('spin');
 
-    const resultIndex = Math.floor(Math.random() * WHEEL_ORDER.length);
+    const resultIndex = fairRandomInt(WHEEL_ORDER.length);
     const resultNumber = WHEEL_ORDER[resultIndex];
     const slice = (Math.PI * 2) / WHEEL_ORDER.length;
 

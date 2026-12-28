@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type {
   GameId,
@@ -27,25 +27,139 @@ import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
 import { GameHub } from './components/GameHub';
-import { Minesweeper } from './components/games/Minesweeper';
-import { Game2048 } from './components/games/Game2048';
-import { SnakeGame } from './components/games/SnakeGame';
-import { MemoryGame } from './components/games/MemoryGame';
-import { ReactionGame } from './components/games/ReactionGame';
-import { TicTacToeGame } from './components/games/TicTacToeGame';
-import { ConnectFourGame } from './components/games/ConnectFourGame';
-import { SimonGame } from './components/games/SimonGame';
-import { BlackjackGame } from './components/casino/BlackjackGame';
-import { RouletteGame } from './components/casino/RouletteGame';
-import { CrashGame } from './components/casino/CrashGame';
-import { AlleyLootGame } from './components/casino/AlleyLootGame';
-import { AshfallSlotGame } from './components/casino/AshfallSlotGame';
-import { SlotsGame } from './components/casino/SlotsGame';
-import { DiamondSlotsGame } from './components/casino/DiamondSlotsGame';
-import { ClusterSlotsGame } from './components/casino/ClusterSlotsGame';
-import { VideoPokerGame } from './components/casino/VideoPokerGame';
-import { HiLoGame } from './components/casino/HiLoGame';
-import { AppSwitcher } from './components/AppSwitcher';
+import { GameThumbIcon } from './components/GameCoverArt';
+
+const Minesweeper = lazy(() =>
+  import('./components/games/Minesweeper').then((m) => ({ default: m.Minesweeper })),
+);
+const Game2048 = lazy(() =>
+  import('./components/games/Game2048').then((m) => ({ default: m.Game2048 })),
+);
+const SnakeGame = lazy(() =>
+  import('./components/games/SnakeGame').then((m) => ({ default: m.SnakeGame })),
+);
+const MemoryGame = lazy(() =>
+  import('./components/games/MemoryGame').then((m) => ({ default: m.MemoryGame })),
+);
+const ReactionGame = lazy(() =>
+  import('./components/games/ReactionGame').then((m) => ({ default: m.ReactionGame })),
+);
+const TicTacToeGame = lazy(() =>
+  import('./components/games/TicTacToeGame').then((m) => ({ default: m.TicTacToeGame })),
+);
+const ConnectFourGame = lazy(() =>
+  import('./components/games/ConnectFourGame').then((m) => ({ default: m.ConnectFourGame })),
+);
+const SimonGame = lazy(() =>
+  import('./components/games/SimonGame').then((m) => ({ default: m.SimonGame })),
+);
+const BlackjackGame = lazy(() =>
+  import('./components/casino/BlackjackGame').then((m) => ({ default: m.BlackjackGame })),
+);
+const RouletteGame = lazy(() =>
+  import('./components/casino/RouletteGame').then((m) => ({ default: m.RouletteGame })),
+);
+const CrashGame = lazy(() =>
+  import('./components/casino/CrashGame').then((m) => ({ default: m.CrashGame })),
+);
+const AlleyLootGame = lazy(() =>
+  import('./components/casino/AlleyLootGame').then((m) => ({ default: m.AlleyLootGame })),
+);
+const AshfallSlotGame = lazy(() =>
+  import('./components/casino/AshfallSlotGame').then((m) => ({ default: m.AshfallSlotGame })),
+);
+const MinesOriginalGame = lazy(() =>
+  import('./components/casino/MinesOriginalGame').then((m) => ({ default: m.MinesOriginalGame })),
+);
+const PlinkoOriginalGame = lazy(() =>
+  import('./components/casino/PlinkoOriginalGame').then((m) => ({ default: m.PlinkoOriginalGame })),
+);
+const DiceOriginalGame = lazy(() =>
+  import('./components/casino/DiceOriginalGame').then((m) => ({ default: m.DiceOriginalGame })),
+);
+const LimboOriginalGame = lazy(() =>
+  import('./components/casino/LimboOriginalGame').then((m) => ({ default: m.LimboOriginalGame })),
+);
+const TowersOriginalGame = lazy(() =>
+  import('./components/casino/TowersOriginalGame').then((m) => ({ default: m.TowersOriginalGame })),
+);
+const SlotsGame = lazy(() =>
+  import('./components/casino/SlotsGame').then((m) => ({ default: m.SlotsGame })),
+);
+const DiamondSlotsGame = lazy(() =>
+  import('./components/casino/DiamondSlotsGame').then((m) => ({ default: m.DiamondSlotsGame })),
+);
+const ClusterSlotsGame = lazy(() =>
+  import('./components/casino/ClusterSlotsGame').then((m) => ({ default: m.ClusterSlotsGame })),
+);
+const VideoPokerGame = lazy(() =>
+  import('./components/casino/VideoPokerGame').then((m) => ({ default: m.VideoPokerGame })),
+);
+const HiLoGame = lazy(() =>
+  import('./components/casino/HiLoGame').then((m) => ({ default: m.HiLoGame })),
+);
+const AppSwitcher = lazy(() =>
+  import('./components/AppSwitcher').then((m) => ({ default: m.AppSwitcher })),
+);
+
+function GameLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading game"
+      className="flex min-h-[420px] items-center justify-center rounded-lg border border-[#2f4553] bg-[#0f212e]"
+    >
+      <div className="flex flex-col items-center gap-3 text-xs font-medium text-[#879cb0]">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#2f4553] border-t-[#00e701]" />
+        <span>Loading game…</span>
+      </div>
+    </div>
+  );
+}
+
+class GameErrorBoundary extends Component<
+  { resetKey: string; onGoHome: () => void; children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-lg border border-[#2f4553] bg-[#0f212e] p-6 text-center">
+          <p className="text-sm font-semibold text-white">Couldn’t load this view.</p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => this.setState({ hasError: false })}
+              className="rounded bg-[#00e701] px-4 py-2 text-xs font-bold text-[#013e01] hover:bg-[#1fff20]"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={this.props.onGoHome}
+              className="rounded bg-[#213743] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2f4553]"
+            >
+              Back to Lobby
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const VALID_VIEWS: ViewId[] = [
   'hub',
@@ -63,6 +177,11 @@ const VALID_VIEWS: ViewId[] = [
   'crash',
   'alleyloot',
   'ashfall',
+  'mines',
+  'plinko',
+  'dice',
+  'limbo',
+  'towers',
   'slots',
   'slots5',
   'fruitcascade',
@@ -82,6 +201,11 @@ function readInitialRoute(): { view: ViewId; filter: HubFilter } {
 }
 
 const QUICK_PICKS: { id: GameId; title: string; subtitle: string; category: 'arcade' | 'casino' }[] = [
+  { id: 'mines', title: 'Mines', subtitle: '5×5 gem grid · 99% RTP', category: 'casino' },
+  { id: 'plinko', title: 'Plinko', subtitle: '8–16 rows · up to 1000×', category: 'casino' },
+  { id: 'dice', title: 'Dice', subtitle: 'Roll over/under · 1% edge', category: 'casino' },
+  { id: 'limbo', title: 'Limbo', subtitle: 'Target multiplier · 99% RTP', category: 'casino' },
+  { id: 'towers', title: 'Towers', subtitle: '8-floor vertical climb', category: 'casino' },
   { id: 'alleyloot', title: 'Alley Loot', subtitle: '6×5 cluster · Golden Squares', category: 'casino' },
   { id: 'ashfall', title: 'Ashfall', subtitle: '5×4 western · VS Wilds', category: 'casino' },
   { id: 'slots', title: 'Classic Slots', subtitle: 'Fair 20-stop strip · 97.12% RTP', category: 'casino' },
@@ -108,6 +232,7 @@ export default function App() {
   const [prefs, setPrefs] = useState<GamePreferences>(() => loadPreferences());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const nextEntrySeqRef = useRef(1);
 
   useEffect(() => {
     setSoundMuted(prefs.muted);
@@ -146,10 +271,11 @@ export default function App() {
 
   const handleSettleBankroll = useCallback(
     (game: string, wager: number, delta: number, note: string) => {
+      const seq = nextEntrySeqRef.current++;
       updateRecords((prev) => {
         const nextBalance = Math.max(0, Math.round(prev.bankroll.balance + delta));
         const entry = {
-          id: Date.now() + Math.floor(Math.random() * 1000),
+          id: Date.now() * 1000 + (seq % 1000),
           game,
           wager: Math.round(wager),
           delta: Math.round(delta),
@@ -383,13 +509,15 @@ export default function App() {
           />
         )}
 
-        {activeView === 'apps' && (
-          <AppSwitcher
-            onOpenPlay={() => selectView('hub', 'all')}
-            onOpenCasino={() => selectView('hub', 'casino')}
-            onOpenSlots={() => selectView('hub', 'slots')}
-          />
-        )}
+        <GameErrorBoundary resetKey={activeView} onGoHome={() => selectView('hub', 'all')}>
+          <Suspense fallback={<GameLoadingFallback />}>
+            {activeView === 'apps' && (
+              <AppSwitcher
+                onOpenPlay={() => selectView('hub', 'all')}
+                onOpenCasino={() => selectView('hub', 'casino')}
+                onOpenSlots={() => selectView('hub', 'slots')}
+              />
+            )}
 
         {activeView === 'minesweeper' && (
           <Minesweeper
@@ -523,6 +651,56 @@ export default function App() {
           />
         )}
 
+        {activeView === 'mines' && (
+          <MinesOriginalGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
+        {activeView === 'plinko' && (
+          <PlinkoOriginalGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
+        {activeView === 'dice' && (
+          <DiceOriginalGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
+        {activeView === 'limbo' && (
+          <LimboOriginalGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
+        {activeView === 'towers' && (
+          <TowersOriginalGame
+            balance={records.bankroll.balance}
+            onSettle={handleSettleBankroll}
+            onResetBankroll={handleResetBankroll}
+            muted={prefs.muted}
+            onToggleMute={toggleMute}
+          />
+        )}
+
         {activeView === 'slots' && (
           <SlotsGame
             balance={records.bankroll.balance}
@@ -572,6 +750,8 @@ export default function App() {
             onToggleMute={toggleMute}
           />
         )}
+          </Suspense>
+        </GameErrorBoundary>
 
         {/* Quick Switcher Strip below any active game */}
         {activeView !== 'hub' && activeView !== 'apps' && (
@@ -583,7 +763,7 @@ export default function App() {
                 onClick={() => selectView('hub', 'all')}
                 className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#00e701] hover:text-[#1fff20]"
               >
-                <span>All 18 games</span>
+                <span>All 23 games</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -595,15 +775,18 @@ export default function App() {
                     key={game.id}
                     type="button"
                     onClick={() => selectView(game.id)}
-                    className="flex flex-col rounded-lg border border-[#2f4553] bg-[#0f212e] px-4 py-3 text-left transition-colors hover:border-[#4c697c] hover:bg-[#142a3a]"
+                    className="flex items-center gap-3 rounded-lg border border-[#2f4553] bg-[#0f212e] px-3 py-2.5 text-left transition-colors hover:border-[#00e701]/60 hover:bg-[#142a3a]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-white">{game.title}</span>
-                      <span className="font-mono text-[11px] tabular-nums text-[#879cb0]">
-                        {game.category === 'casino' ? 'Free Play' : quickStat(game.id)}
-                      </span>
+                    <GameThumbIcon id={game.id} className="h-10 w-10" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-sm font-semibold text-white">{game.title}</span>
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#879cb0]">
+                          {game.category === 'casino' ? 'Free' : quickStat(game.id)}
+                        </span>
+                      </div>
+                      <span className="mt-0.5 block truncate text-xs text-[#879cb0]">{game.subtitle}</span>
                     </div>
-                    <span className="mt-0.5 text-xs text-[#879cb0]">{game.subtitle}</span>
                   </button>
                 ))}
             </div>

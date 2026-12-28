@@ -12,7 +12,7 @@ export function Footer({ onSelectView }: FooterProps) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-semibold text-white">Compil Play</span>
           <span aria-hidden="true">·</span>
-          <span>18 browser games</span>
+          <span>23 browser games</span>
           <span aria-hidden="true">·</span>
           <span>Virtual credits only (no real money).</span>
         </div>
