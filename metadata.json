@@ -1,0 +1,6 @@
+{
+  "name": "Compil Play",
+  "description": "Modern dark-mode Minesweeper and instant-play arcade suite with 2048, Snake, Memory Match, and Reaction Test.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
